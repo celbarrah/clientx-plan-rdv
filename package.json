@@ -1,0 +1,12 @@
+{
+  "name": "clientx-plan-rdv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClientX Plan 2027: landing with the booking calendar (no payment), deployed on Cloudflare Pages",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && npx wrangler pages dev dist --port 8788",
+    "deploy": "node scripts/build.mjs && npx wrangler pages deploy dist --project-name=clientx-plan-rdv"
+  }
+}

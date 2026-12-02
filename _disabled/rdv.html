@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f1"><meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Choisir mon créneau ClientX</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+.box{max-width:1180px;margin-inline:auto}
+.done{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.done span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;border:1px solid var(--line2);border-radius:99px;padding:6px 12px 6px 8px}
+.done span i{width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.done span.now{border-color:var(--green)}
+.done span.now i{background:transparent;border:1.5px solid var(--green);color:var(--green);font-style:normal;font-size:11px;font-weight:700}
+.box h1{font-size:clamp(30px,4.4vw,56px);font-weight:600;letter-spacing:-.035em}
+.box .lead{margin-top:12px;font-size:clamp(16px,1.5vw,19px);max-width:70ch}
+.cal{margin-top:28px;border:1px solid var(--line2);border-radius:28px;overflow:hidden;position:relative;background:var(--soft);padding:6px;box-shadow:var(--float)}
+.cal iframe{border-radius:22px;background:#fff}
+.cal iframe{display:block;width:100%;height:700px;border:0;overflow:hidden}
+@media(max-width:600px){.cal{margin-inline:-4px;padding:4px;border-radius:22px}.cal iframe{border-radius:18px}}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:repeating-linear-gradient(45deg,transparent 0 14px,color-mix(in srgb,var(--line) 55%,transparent) 14px 15px)}
+.ph div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:26px 28px;max-width:420px}
+.ph b{display:block;font-size:18px;font-weight:600;margin-bottom:6px}
+.ph p{font-size:14.5px;color:var(--mute)}
+.ph .btn{margin-top:16px}
+.btn-g{background:var(--green);border-color:var(--green);color:var(--onbrand)}
+.btn-g:hover{background:#2bb82b}
+</style>
+</head>
+<body class="pg">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="ClientX"><img class="ld" src="img/logo.png" alt="ClientX" width="152" height="32"></a>
+</div></header>
+<main class="band"><div class="box">
+  <div class="done" aria-label="Avancement">
+    <span><i><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Paiement</span>
+    <span><i><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Brief</span>
+    <span class="now"><i>3</i>Créneau</span>
+  </div>
+  <h1 id="t">Merci, votre brief est bien reçu.</h1>
+  <p class="lead">Dernière étape : choisissez le créneau de votre séance. Les premières dates disponibles laissent à votre consultant le temps d’analyser votre situation.</p>
+  <div class="cal" id="cal">
+    <div class="ph"><div><b>Calendrier ClientX</b><p>Le calendrier de réservation s’affichera ici dès que son lien d’intégration sera ajouté.</p></div></div>
+  </div>
+  <p class="small" style="margin-top:12px">Séance en visio, heure de Casablanca. La confirmation et le lien de connexion vous sont envoyés sur WhatsApp et par email.</p>
+</div></main>
+<script src="env.js"></script>
+<script src="app.js"></script>
+<script>
+// Le calendrier ne s'affiche qu'après l'envoi du brief (ou avec l'identifiant du contact venu du CRM) : sinon retour au brief.
+window.__noBrief = !CX.store.get('lead') && !CX.ref();
+if (window.__noBrief) location.replace('brief.html' + location.search);
+</script>
+<script>
+{
+  const qp = new URLSearchParams(location.search), stored = CX.store.get('contact') || {};
+  const c = { name: ((qp.get('first_name') || '') + ' ' + (qp.get('last_name') || '')).trim() || stored.name || '', email: qp.get('email') || stored.email || '', whatsapp: qp.get('phone') || stored.whatsapp || '' };
+  const first = (c.name || '').split(' ')[0];
+  if (first) document.getElementById('t').textContent = 'Merci ' + first + ', votre brief est bien reçu.';
+  if (CX.store.get('booked') && !window.__noBrief) { // le créneau est déjà réservé : le calendrier ne s'affiche pas une seconde fois
+    document.getElementById('cal').innerHTML = '<div class="ph"><div><b>Votre séance est déjà réservée</b><p>La confirmation et le lien de connexion vous ont été envoyés par e-mail et sur WhatsApp.</p></div></div>';
+    document.getElementById('t').textContent = (first ? first + ', v' : 'V') + 'otre séance est réservée.';
+  } else if (CX.CONFIG.booking && !window.__noBrief) {
+    // Pré-remplit le calendrier avec les coordonnées saisies avant le paiement
+    const parts = (c.name || '').trim().split(/\s+/).filter(Boolean), q = new URLSearchParams();
+    if (parts.length) q.set('first_name', parts[0]);
+    if (parts.length > 1) q.set('last_name', parts.slice(1).join(' '));
+    if (c.email) q.set('email', c.email);
+    if (c.whatsapp) q.set('phone', c.whatsapp);
+    const url = CX.CONFIG.booking + (q.toString() ? (CX.CONFIG.booking.includes('?') ? '&' : '?') + q.toString() : '');
+    const cal = document.getElementById('cal');
+    if (CX.framed) { // aperçu dans un cadre : le calendrier ne peut pas s'y afficher, il s'ouvre dans un nouvel onglet
+      const p = cal.querySelector('.ph p'), a = document.createElement('a');
+      cal.querySelector('.ph b').textContent = 'Calendrier ClientX';
+      p.textContent = 'Dans cet aperçu, le calendrier s’ouvre dans un nouvel onglet. Sur le site, il s’affiche directement ici.';
+      a.className = 'btn btn-g'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Choisir mon créneau';
+      p.after(a);
+    } else {
+      const f = document.createElement('iframe');
+      f.src = url; f.title = 'Calendrier de réservation ClientX';
+      // id in the form <widget id>_<number> + the CRM's form_embed.js: the frame then adapts its height to the calendar
+      f.id = CX.CONFIG.booking.split('/').pop().split('?')[0] + '_' + Date.now(); f.scrolling = 'no';
+      cal.innerHTML = ''; cal.appendChild(f);
+      const sc = document.createElement('script'); sc.src = new URL(CX.CONFIG.booking).origin + '/js/form_embed.js'; document.body.appendChild(sc);
+    }
+  }
+  // Événement Schedule quand le calendrier signale une réservation terminée
+  window.addEventListener('message', e => { try { const d = typeof e.data === 'string' ? e.data : JSON.stringify(e.data); if (/booking-complete/i.test(d) && !CX.store.get('booked')) { CX.store.set('booked', true); CX.track('booking'); } } catch (_) {} });
+}
+</script>
+</body>
+</html>

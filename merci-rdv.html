@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f1"><meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Rendez-vous confirmé | ClientX</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+.box{max-width:720px;margin-inline:auto}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--green);box-shadow:0 0 0 8px rgb(50 220 50/.15),0 20px 50px -10px rgb(50 220 50/.6);display:grid;place-items:center;margin-bottom:22px}
+.box h1{font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.035em}
+.box .lead{margin-top:10px}
+.tl{list-style:none;margin:34px 0 0;padding:0;border:1px solid var(--line2);border-radius:28px;background:var(--soft);overflow:hidden}
+.tl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:20px 22px;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .n{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-weight:600;color:var(--mute)}
+.tl li.done .n{background:var(--green);border-color:var(--green);color:var(--onbrand)}
+.tl li.now .n{border-color:var(--green2);color:var(--green2)}
+.tl b{display:block;font-weight:600;font-size:17px}
+.tl p{font-size:14.5px;color:var(--mute);margin-top:3px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.btn-g{background:var(--green);border-color:var(--green);color:var(--onbrand)}
+.btn-g:hover{background:#2bb82b}
+</style>
+</head>
+<body class="pg">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="ClientX"><img class="ld" src="img/logo.png" alt="ClientX" width="152" height="32"></a>
+</div></header>
+<main class="band"><div class="box">
+  <div class="tick"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1 id="t">Votre rendez-vous est confirmé.</h1>
+  <p class="lead">La confirmation et le lien de connexion à la visio vous sont envoyés par e-mail. Pensez à l’ajouter à votre agenda.</p>
+
+  <ol class="tl">
+    <li class="done"><span class="n">✓</span><div><b>Rendez-vous confirmé</b><p>À la date et à l’heure que vous avez choisies, en visio.</p></div></li>
+    <li class="now"><span class="n">2</span><div><b>Vous recevez la confirmation</b><p>Par e-mail, avec le lien de connexion à la visio.</p></div></li>
+    <li><span class="n">3</span><div><b>Votre consultant prépare votre séance</b><p>Il étudie votre tunnel de vente et la place des agents IA avant le rendez-vous.</p></div></li>
+    <li><span class="n">4</span><div><b>Il vous présente votre plan</b><p>En visio, au créneau que vous avez choisi.</p></div></li>
+  </ol>
+
+  <div class="cta">
+    <a class="btn btn-g" data-wa="Bonjour ClientX, je viens de réserver mon rendez-vous et j’ai une question." href="#">Une question ? WhatsApp</a>
+    <a class="btn btn-o" href="https://clientx.ai/">Retour au site ClientX</a>
+  </div>
+</div></main>
+<script src="env.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const first = (q.get('first_name') || '').trim();
+  if (first && first.indexOf('{{') < 0) document.getElementById('t').textContent = 'Merci ' + first + ', votre rendez-vous est confirmé.';
+  // Conversion: Lead + Schedule (Meta), generate_lead + schedule (Google / GTM), counted once per browser: a reload does not count again.
+  if (!CX.store.get('booking_tracked')) { CX.store.set('booking_tracked', true); CX.track('booking'); }
+}
+</script>
+</body>
+</html>

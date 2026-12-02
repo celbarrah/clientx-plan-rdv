@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f1"><meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Choisir ma formule ClientX</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:32px;max-width:1040px;margin-inline:auto;align-items:start}
+@media(max-width:880px){.co{grid-template-columns:minmax(0,1fr)}}
+.co h1{font-size:clamp(28px,3.6vw,40px);font-weight:600;letter-spacing:-.035em}
+.co .lead{font-size:17px;margin-top:8px}
+.plans{display:grid;gap:12px;margin-top:28px}
+.plan{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:start;border:1.5px solid rgb(10 10 10/.22);border-radius:22px;padding:20px;cursor:pointer;background:#fff;transition:border-color .15s,background-color .15s}
+.plan:hover{border-color:rgb(10 10 10/.4)}
+.plan:has(input:checked){border-color:var(--green2);background:rgb(50 220 50/.09);box-shadow:0 0 0 4px rgb(50 220 50/.14)}
+.plan:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.plan input{accent-color:var(--green2);width:20px;height:20px;margin:2px 0 0}
+.plan b{display:block;font-size:17px;font-weight:600}
+.plan .d{font-size:14px;color:var(--mute);margin-top:3px}
+.plan .p{font-size:22px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;text-align:right}
+.plan .p small{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0}
+.plan .rec{position:absolute;top:-11px;right:18px;background:var(--green);color:var(--onbrand);font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:99px}
+.paybtn{width:100%;margin-top:24px;min-height:60px;font-size:17px;background:var(--green);border-color:var(--green);color:var(--onbrand)}
+.paybtn:hover{opacity:1;background:#43ec43}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+.secure svg{width:14px;height:14px;color:var(--green2);flex:none}
+.pz{display:inline-flex;align-items:center;font-weight:600;color:var(--ink)}
+.pz img{height:20px;width:auto;display:block}
+.sum{position:sticky;top:96px;border:1px solid var(--line2);border-radius:28px;padding:28px;background:var(--soft);box-shadow:var(--float)}
+@media(max-width:880px){.sum{position:static}}
+.sum table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.sum td{padding:9px 0;border-bottom:1px solid var(--line)}
+.sum td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum tr.t td{border:0;font-weight:600;font-size:26px;letter-spacing:-.04em;padding-top:14px}
+.next{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:14px;font-size:14px}
+.next li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
+.next .n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--green2);color:var(--green2);display:grid;place-items:center;font-size:12px;font-weight:700}
+.next b{display:block;font-weight:600;font-size:14.5px}
+.next span{color:var(--mute)}
+.navlinks .small{display:inline-flex;align-items:center;gap:7px;padding-right:12px;white-space:nowrap}
+.navlinks .small svg{width:14px;height:14px;color:var(--green2);flex:none}
+
+/* payment pop-up: the visitor stays on this page */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-bg{position:absolute;inset:0;background:rgb(10 10 10/.55)}
+.modal-box{position:relative;display:flex;flex-direction:column;width:min(1080px,100%);height:min(94vh,1000px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 40px 100px -20px rgb(0 0 0/.55)}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 20px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.modal-top .lockt{display:inline-flex;align-items:center;gap:8px}
+.modal-top .lockt svg{width:15px;height:15px;color:var(--green2)}
+.modal-top .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.modal-top .x:hover{background:var(--soft2)}
+.modal-body{position:relative;flex:1;min-height:0;background:#fff}
+.modal-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.spin{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;pointer-events:none;z-index:1}
+.spin::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--green2);animation:sp .8s linear infinite;margin-bottom:12px}
+.spin{align-content:center;justify-items:center}
+@keyframes sp{to{transform:rotate(360deg)}}
+.modal-foot{padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center}
+.modal-foot a{color:var(--green2);font-weight:600}
+@media(max-width:900px){.modal-box{width:min(680px,100%)}}
+@media(max-width:600px){.modal{padding:0}.modal-box{width:100%;height:100vh;height:100dvh;border-radius:0}}
+/* Phones: a framed page of another site scrolls badly under the finger. So the pop-up's own area scrolls (native, smooth),
+   and the payment page sits in it as one tall block. */
+@media(max-width:700px){
+  .modal-body{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+  .modal-body iframe{position:relative;inset:auto;display:block;width:100%;height:1040px;margin-top:-80px}
+  .modal-body iframe.tall{height:1400px}
+  .spin{inset:0 0 auto 0;height:60vh}
+}
+</style>
+</head>
+<body class="pg">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="ClientX"><img class="ld" src="img/logo.png" alt="ClientX" width="152" height="32"></a>
+  <nav class="navlinks"><span class="small"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V7a5 5 0 0 1 10 0v2h1v9H4V9zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>Paiement sécurisé par <span class="pz"><img src="img/payzone.svg" alt="Payzone" onerror="this.replaceWith(document.createTextNode('Payzone'))"></span></span></nav>
+</div></header>
+
+<main class="band"><form class="co" id="f" novalidate>
+  <div>
+    <h1>Choisissez votre <em class="acc">formule</em><span class="dot">.</span></h1>
+    <p class="lead">Choisissez, puis payez par carte en deux minutes. Juste après, vous remplissez un court brief de 6 minutes, puis vous choisissez le créneau de votre séance.</p>
+
+    <div class="plans" role="radiogroup" aria-label="Formule">
+      <label class="plan"><input type="radio" name="offer" value="diag"><div><b>Diagnostic</b><p class="d">Audit de votre tunnel, votre coût par client, vos 3 priorités. Séance de 60 min.</p></div><div class="p">990 DH<small>TTC</small></div></label>
+      <label class="plan"><span class="rec">Recommandé</span><input type="radio" name="offer" value="plan"><div><b>Diagnostic + Plan 90 jours</b><p class="d">Tout le diagnostic, votre plan d’action sur 90 jours et les agents IA à mettre en place. Séance de 90 min.</p></div><div class="p">2 490 DH<small>TTC</small></div></label>
+    </div>
+
+    <button class="btn paybtn" id="pay" type="submit">Payer</button>
+    <p class="secure"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V7a5 5 0 0 1 10 0v2h1v9H4V9zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>Paiement par carte bancaire, sécurisé par <span class="pz"><img src="img/payzone.svg" alt="Payzone" onerror="this.replaceWith(document.createTextNode('Payzone'))"></span></p>
+  </div>
+
+  <aside class="sum" aria-live="polite">
+    <b id="s-name" style="font-size:17px"></b>
+    <table><tbody>
+      <tr><td>Montant HT</td><td id="s-ht"></td></tr>
+      <tr><td>TVA 20 %</td><td id="s-tva"></td></tr>
+      <tr class="t"><td>Total TTC</td><td id="s-ttc"></td></tr>
+    </tbody></table>
+    <ol class="next">
+      <li><span class="n">1</span><div><b>Vous remplissez votre brief</b><span>6 minutes, juste après le paiement : votre activité, vos chiffres, vos objectifs.</span></div></li>
+      <li><span class="n">2</span><div><b>Vous choisissez votre créneau</b><span>Dès le brief envoyé, en visio, à l’heure qui vous convient.</span></div></li>
+      <li><span class="n">3</span><div><b>Votre consultant analyse votre situation</b><span>Pendant quelques jours, avant votre séance.</span></div></li>
+      <li><span class="n">4</span><div><b>Il vous présente votre plan</b><span>En visio, au créneau que vous avez choisi.</span></div></li>
+    </ol>
+  </aside>
+</form></main>
+
+<!-- Paiement en fenêtre : le client reste sur cette page -->
+<div class="modal" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pm-t">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box">
+    <div class="modal-top">
+      <span class="lockt" id="pm-t"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V7a5 5 0 0 1 10 0v2h1v9H4V9zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>Paiement sécurisé · <span class="pz"><img src="img/payzone.svg" alt="Payzone" onerror="this.replaceWith(document.createTextNode('Payzone'))"></span></span>
+      <button type="button" class="x" data-close aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="spin" id="pm-spin">Chargement du paiement…</div>
+      <iframe id="pm-frame" title="Paiement sécurisé" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <p class="modal-foot">Le paiement ne s’affiche pas ? <a id="pm-open" href="#" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a></p>
+  </div>
+</div>
+
+<script src="env.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const h = location.hash.slice(1);
+  const offer0 = (h === 'diag' || h === 'plan') ? h : (CX.store.get('offer') || 'plan');
+  document.querySelector('[name=offer][value=' + offer0 + ']').checked = true;
+  const cur = () => CX.OFFERS[document.querySelector('[name=offer]:checked').value];
+
+  function render() {
+    const o = cur(), ttc = o.price, ht = CX.ht(ttc), tva = ttc - ht;
+    $('s-name').textContent = o.name; $('s-ht').textContent = CX.dh(ht); $('s-tva').textContent = CX.dh(tva); $('s-ttc').textContent = CX.dh(ttc);
+    $('pay').textContent = 'Payer ' + CX.dh(ttc) + ' TTC';
+  }
+  $('f').addEventListener('change', render);
+
+  const modal = $('pm'), frame = $('pm-frame');
+  let lastFocus = null;
+  function openPay(url) {
+    lastFocus = document.activeElement;
+    $('pm-spin').hidden = false;
+    $('pm-open').href = url;
+    let loads = 0;
+    frame.classList.remove('tall');
+    frame.onload = () => {
+      $('pm-spin').hidden = true;
+      // 1st load: the payment page. Next loads (card page, bank): taller, and back to the top.
+      if (++loads > 1) { frame.classList.add('tall'); frame.parentElement.scrollTop = 0; }
+    };
+    frame.src = url;
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    modal.querySelector('.x').focus();
+  }
+  function closePay() {
+    modal.hidden = true; frame.onload = null; frame.src = 'about:blank';
+    document.documentElement.style.overflow = '';
+    $('pay').disabled = false; render();
+    if (lastFocus) lastFocus.focus();
+  }
+  modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePay(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closePay(); });
+
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const o = cur(), ttc = o.price;
+    const order = { id: 'CX' + Date.now().toString(36).toUpperCase(), offer: o.id, name: o.name, ht: Math.round(CX.ht(ttc)), ttc, method: 'card', status: 'awaiting_payment', at: new Date().toISOString() };
+    CX.store.set('offer', o.id); CX.store.set('order', order);
+    const url = CX.payUrl(o.id, {});
+    $('pay').disabled = true;
+    CX.track('checkout', order); // événements Meta / Google uniquement : rien n'est envoyé à Google Chat ni à un webhook
+    openPay(url);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { $('pay').disabled = false; render(); } });
+  render();
+}
+</script>
+</body>
+</html>

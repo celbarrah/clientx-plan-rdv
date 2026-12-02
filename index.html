@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f1"><meta name="color-scheme" content="light">
+<title>Plan 2027 : réservez votre séance avec nos consultants | ClientX</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Pour la première fois, réservez une séance avec nos consultants : analyse de votre tunnel de vente, agents IA, plan d’acquisition 2027. Réservez votre créneau en ligne. Accès limité.">
+<link rel="canonical" href="https://clientx.ai/plan2027/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Plan 2027 : réservez votre séance avec nos consultants ClientX"><meta property="og:description" content="Audit de votre tunnel de vente, agents IA, plan d’acquisition 2027. Réservez votre créneau en ligne.">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ===== landing ===== */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(36px,6vw,84px);padding-bottom:0}
+.hero .paper{position:absolute;inset:0;z-index:-1}
+.hero .halo.a{width:620px;height:620px;right:-180px;top:-220px;z-index:-1}
+.hero .halo.b{width:460px;height:460px;left:-200px;top:55%;opacity:.7;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{margin:26px 0 0;line-height:1.02;font-size:clamp(2.5rem,5.4vw,4.6rem)}
+.hero h1 .l{display:block}
+.hero h1 .stk{display:inline-flex;vertical-align:middle;margin-left:14px;font-size:1rem}
+.hero .lead{margin-top:24px}
+.ctas{display:flex;gap:14px 20px;flex-wrap:wrap;margin-top:32px;align-items:center}
+.limit{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:9px}
+.limit i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgb(50 220 50/.2);flex:none}
+.quote-mini{display:flex;gap:14px;align-items:center;margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.quote-mini img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line2)}
+.quote-mini q{font-family:var(--serif);font-style:italic;font-size:1.35rem;quotes:none;line-height:1.25;color:var(--ink)}
+.quote-mini span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+
+/* booking card in the hero */
+.book .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.book h3{font-size:1.35rem;margin-bottom:18px}
+.pick{display:grid;gap:10px}
+.pick a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-decoration:none;border:1px solid var(--line2);border-radius:18px;padding:16px 18px;background:#fff;transition:border-color .15s,background-color .15s}
+.pick a:hover{border-color:var(--green);background:rgb(50 220 50/.07)}
+.pick a.rec{border-color:rgb(50 220 50/.55);background:rgb(50 220 50/.08)}
+.pick b{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.pick small{grid-column:1;color:var(--mute);font-size:13.5px}
+.pick .pr{grid-row:1/3;grid-column:2;text-align:right;font-size:1.5rem;font-weight:600;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.pick .pr em{display:block;font-style:normal;font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--mute);margin-top:5px}
+.pick .rb{position:absolute;top:-10px;left:16px;background:var(--green);color:var(--onbrand);font-size:11px;font-weight:600;padding:2px 10px;border-radius:99px}
+.book .btn{margin-top:18px}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13px;color:var(--mute);text-align:center}
+.secure svg{width:14px;height:14px;flex:none;color:var(--green)}
+
+/* logos */
+.brands{padding-block:clamp(44px,6vw,72px) clamp(44px,6vw,72px)}
+.brands .t{text-align:center;font-size:12px;color:var(--mute);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;padding-inline:16px}
+.marquee{overflow:hidden;margin-top:30px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{will-change:transform;display:flex;align-items:center;gap:64px;width:max-content;animation:scroll 70s linear infinite;padding-right:64px}
+.track img{width:auto;flex:none;filter:grayscale(1);opacity:.6;transition:opacity .25s}
+.track img:hover{opacity:1}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding-inline:16px;gap:28px 40px}.track img[aria-hidden]{display:none}}
+.hr{border:0;border-top:1px solid var(--line);margin:0}
+
+/* section heads */
+.sec-h{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;margin-bottom:clamp(36px,5vw,64px)}
+.sec-h p{color:var(--mute);max-width:54ch;font-size:clamp(1rem,1.4vw,1.12rem)}
+.sec-h.left{align-items:flex-start;text-align:left;margin-bottom:24px}
+
+/* how it works */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st{position:relative;border:1px solid var(--line);border-radius:24px;padding:26px 24px 28px;background:var(--soft)}
+.st.me{border-color:rgb(50 220 50/.35);background:linear-gradient(180deg,rgb(50 220 50/.09),rgb(50 220 50/.02))}
+.st .n{display:inline-block;margin-right:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--mute)}
+.st.me .n{color:var(--green)}
+.st .t{display:inline-block;margin:0 0 14px;font-size:12.5px;font-weight:500;color:var(--ink2);border:1px solid var(--line2);border-radius:99px;padding:3px 11px}
+.st b{display:block;font-size:1.2rem;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.st p{margin-top:10px;font-size:14.5px;color:var(--mute)}
+@media(max-width:980px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.how{grid-template-columns:minmax(0,1fr);gap:10px}.st{padding:20px 20px 22px;border-radius:22px}.st b{font-size:1.1rem}.st p{margin-top:8px}}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pillar{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;padding:32px 28px;background:var(--soft)}
+.pillar::after{content:"";position:absolute;right:-70px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(closest-side,rgb(50 220 50/.2),transparent);pointer-events:none}
+.pillar .k{font-family:var(--serif);font-style:italic;font-size:2.1rem;line-height:1;color:var(--green)}
+.pillar h3{margin:16px 0 10px;font-size:1.3rem}
+.pillar p{color:var(--mute);font-size:15px}
+.pillar ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14.5px;color:var(--ink2)}
+.pillar li{display:flex;gap:10px;align-items:center}
+.pillar li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+@media(max-width:860px){.pillars{grid-template-columns:minmax(0,1fr)}}
+
+/* pricing */
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;max-width:1000px;margin-inline:auto}
+.pack{position:relative;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:30px;padding:6px;background:var(--soft2)}
+.pack .in{display:flex;flex-direction:column;gap:18px;flex:1;border-radius:24px;border:1px solid var(--line);padding:clamp(24px,3.4vw,38px);background:linear-gradient(180deg,#fff,rgb(255 255 255/.72))}
+.pack.best{border-color:rgb(50 220 50/.55);background:#dff5df;box-shadow:0 0 0 1px rgb(50 220 50/.15),0 40px 100px -30px rgb(50 220 50/.35)}
+.pack.best .in{background:linear-gradient(180deg,rgb(50 220 50/.13),rgb(50 220 50/.03));border-color:rgb(50 220 50/.25)}
+.pack.best::before{content:"";position:absolute;left:50%;top:-70px;width:70%;height:150px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgb(50 220 50/.5),transparent);pointer-events:none;z-index:0}
+.pack .in{position:relative;z-index:1}
+.pack .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px}
+.pack .nm{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.pack .rb{background:var(--green);color:var(--onbrand);font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px}
+.pack .for{color:var(--mute);font-size:15px;margin-top:-6px}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;white-space:nowrap;font-size:clamp(3rem,6vw,4.4rem);font-weight:600;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}
+.price span{font-size:.42em;letter-spacing:-.02em}
+.price small{font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
+.ht{font-size:13px;color:var(--mute);margin-top:-8px}
+.pack ul{list-style:none;margin:0;padding:22px 0 0;display:grid;gap:13px;font-size:15.5px;border-top:1px solid var(--line)}
+.pack li{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+.pack li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%2304200a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.pack .btn{margin-top:auto}
+.pack .cta{margin-top:auto;padding-top:14px}
+.assure{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:34px;font-size:14px;color:var(--mute)}
+.assure span{display:inline-flex;align-items:center;gap:9px}
+.assure svg{width:16px;height:16px;color:var(--green);flex:none}
+@media(max-width:760px){.packs{grid-template-columns:minmax(0,1fr)}.pack.best{order:-1}}
+
+/* team */
+.team{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.team h2{margin:18px 0 18px}
+.team .txt p{color:var(--mute)}
+.iso{height:44px;width:auto;margin-top:26px;opacity:.85}
+.photo{position:relative}
+.photo img{width:100%;height:auto;display:block;border-radius:28px;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border:1px solid var(--line2)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:-52px 18px 0;position:relative}
+.stat{border-radius:20px;padding:18px 20px}
+.stat b{display:block;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600;letter-spacing:-.05em;line-height:1.05;white-space:nowrap}
+.stat span{font-size:13.5px;display:block;margin-top:4px}
+.stat.g{background:var(--green);color:var(--onbrand);box-shadow:0 20px 50px -20px rgb(50 220 50/.6)}
+.stat.k{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+.stat.k span{color:var(--mute)}
+@media(max-width:860px){.team{grid-template-columns:minmax(0,1fr)}.stats{margin-inline:10px}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr);gap:20px}}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:1.08rem;letter-spacing:-.01em;padding:22px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:56px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:linear-gradient(var(--green),var(--green)) center/12px 1.6px no-repeat,linear-gradient(var(--green),var(--green)) center/1.6px 12px no-repeat;transition:transform .2s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
+
+/* final cta */
+.final{padding-top:0}
+.final .bezel{overflow:hidden;text-align:center;max-width:1000px;margin-inline:auto}
+.final .in{padding:clamp(40px,7vw,84px) clamp(20px,4vw,48px);position:relative;overflow:hidden}
+.final .halo{width:560px;height:360px;left:50%;top:-190px;transform:translateX(-50%);border-radius:50%}
+.final h2{position:relative;font-size:clamp(2.2rem,5.4vw,4rem)}
+.final p{position:relative;color:var(--mute);margin:16px auto 0;max-width:46ch}
+.final .btn{position:relative;margin-top:30px}
+
+.foot.band{padding-block:28px}
+
+/* sticky call-to-action on phones */
+.sticky-cta{display:none}
+@media(max-width:760px){
+  .sticky-cta{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:space-between;white-space:nowrap;min-height:58px;font-size:16px;box-shadow:0 14px 36px rgb(10 10 10/.3);
+    transform:translate3d(0,calc(100% + 28px),0);opacity:0;visibility:hidden;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .25s ease,visibility 0s linear .38s;will-change:transform}
+  .sticky-cta.on{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .25s ease,visibility 0s}
+  .sticky-cta small{font-weight:500;opacity:.7;font-size:13px;margin-left:6px}
+  body{padding-bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){.sticky-cta,.sticky-cta.on{transition:none}}
+
+@media(max-width:700px){.hero .halo.a{width:380px;height:380px;right:-170px;top:-170px;opacity:.75}}
+@media(min-width:1000px){.hero .ctas{display:none}}
+@media(max-width:999px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero h1 .stk{display:none}}
+.show-m{display:none}
+@media(max-width:760px){.show-m{display:inline}}
+.bk{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:14px}
+.bk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start}
+.bk li::before{content:"";width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%2304200a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.bk b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.bk small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.cal{max-width:1180px;margin-inline:auto;border:1px solid var(--line2);border-radius:28px;overflow:hidden;position:relative;background:var(--soft);padding:6px;box-shadow:var(--float)}
+.cal iframe{display:block;width:100%;height:700px;border:0;overflow:hidden;border-radius:22px;background:#fff}
+.cal .ph{min-height:420px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:24px}
+@media(max-width:600px){.cal{padding:4px;border-radius:22px}.cal iframe{border-radius:18px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="ClientX"><img class="ld" src="img/logo.png" alt="ClientX" width="152" height="32"></a>
+  <nav class="navlinks"><a class="hide-m" href="#process">Comment ça marche</a><a class="hide-m" href="#rdv">Réserver</a><a class="hide-m" href="#faq">FAQ</a><a class="btn btn-g btn-s has-ar" href="#rdv"><span class="hide-m">Réserver mon créneau</span><span class="show-m">Réserver</span><span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></nav>
+</div></header>
+
+<main>
+<section class="band hero"><div class="paper"></div><div class="halo a"></div><div class="halo b"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">4,2 milliards de dirhams générés pour nos clients depuis 2013</span>
+      <h1><span class="l">Pour la première fois,</span><span class="l">nos <span class="hl"><i></i>consultants<b></b></span></span><span class="l">ouvrent leur <em class="acc">agenda</em><span class="dot">.</span><span class="sticker stk">Accès limité</span></span></h1>
+      <p class="lead">Ils auditent votre tunnel de vente, identifient où les agents IA vous feront gagner des clients, et construisent avec vous votre plan d’acquisition 2027.</p>
+      <div class="ctas">
+        <a class="btn btn-g btn-lg has-ar" href="#rdv">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <span class="limit"><i></i>Réservation en 1 minute · séance en visio</span>
+      </div>
+      <div class="quote-mini"><img src="img/joris.webp" alt="Joris Blot" width="52" height="52" fetchpriority="high"><div><q>« Ici, l’intuition s’arrête là où commence la data. »</q><span>Joris Blot, co-fondateur, ClientX</span></div></div>
+    </div>
+
+    <div class="bezel book" id="book">
+      <div class="in">
+        <div class="top"><span class="label">Votre séance</span><span class="tag">Places limitées</span></div>
+        <h3>Réservez votre créneau</h3>
+        <ul class="bk">
+          <li><div><b>Séance en visio</b><small>Avec un consultant ClientX</small></div></li>
+          <li><div><b>Vous choisissez la date et l’heure</b><small>Dans le calendrier, en 1 minute</small></div></li>
+          <li><div><b>Confirmation par e-mail</b><small>Avec le lien de connexion à la visio</small></div></li>
+        </ul>
+        <a class="btn btn-g btn-lg btn-block has-ar" href="#rdv" style="justify-content:space-between">Choisir mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <p class="secure"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Réservation en ligne · quelques places chaque semaine</p>
+      </div>
+    </div>
+  </div>
+  <div class="brands">
+    <p class="t">Choisie par les marques les plus exigeantes</p>
+    <div class="marquee"><div class="track"><img src="img/c-renault.png" style="height:52px" width="48" height="56" decoding="async" alt="Renault Trucks" loading="lazy"><img src="img/c-peugeot.png" style="height:43px" width="107" height="56" decoding="async" alt="Peugeot" loading="lazy"><img src="img/c-inwi.png" style="height:30px" width="209" height="56" decoding="async" alt="inwi" loading="lazy"><img src="img/c-ocp.png" style="height:44px" width="100" height="56" decoding="async" alt="OCP" loading="lazy"><img src="img/c-gsk.png" style="height:38px" width="138" height="56" decoding="async" alt="GSK" loading="lazy"><img src="img/c-bayer.png" style="height:38px" width="138" height="56" decoding="async" alt="Bayer" loading="lazy"><img src="img/c-barry.png" style="height:34px" width="172" height="56" decoding="async" alt="Barry Callebaut" loading="lazy"><img src="img/c-volvo.png" style="height:44px" width="101" height="56" decoding="async" alt="Volvo" loading="lazy"><img src="img/c-tanger-med.png" style="height:38px" width="136" height="56" decoding="async" alt="Tanger Med" loading="lazy"><img src="img/c-cnss.png" style="height:43px" width="107" height="56" decoding="async" alt="CNSS" loading="lazy"><img src="img/c-auto-hall.png" style="height:41px" width="116" height="56" decoding="async" alt="Auto Hall" loading="lazy"><img src="img/c-addoha.png" style="height:42px" width="112" height="56" decoding="async" alt="Groupe Addoha" loading="lazy"><img src="img/c-maserati.png" style="height:38px" width="138" height="56" decoding="async" alt="Maserati" loading="lazy"><img src="img/c-jaguar.png" style="height:39px" width="131" height="56" decoding="async" alt="Jaguar" loading="lazy"><img src="img/c-land-rover.png" style="height:43px" width="107" height="56" decoding="async" alt="Land Rover" loading="lazy"><img src="img/c-chronopost.png" style="height:52px" width="65" height="56" decoding="async" alt="Chronopost" loading="lazy"><img src="img/c-panzani.png" style="height:38px" width="136" height="56" decoding="async" alt="Panzani" loading="lazy"><img src="img/c-honoris.png" style="height:36px" width="154" height="56" decoding="async" alt="Honoris United Universities" loading="lazy"><img src="img/c-cimr.png" style="height:38px" width="136" height="56" decoding="async" alt="CIMR" loading="lazy"><img src="img/c-menara.png" style="height:36px" width="148" height="56" decoding="async" alt="Menara" loading="lazy"><img src="img/c-renault.png" style="height:52px" width="48" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-peugeot.png" style="height:43px" width="107" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-inwi.png" style="height:30px" width="209" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-ocp.png" style="height:44px" width="100" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-gsk.png" style="height:38px" width="138" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-bayer.png" style="height:38px" width="138" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-barry.png" style="height:34px" width="172" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-volvo.png" style="height:44px" width="101" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-tanger-med.png" style="height:38px" width="136" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-cnss.png" style="height:43px" width="107" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-auto-hall.png" style="height:41px" width="116" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-addoha.png" style="height:42px" width="112" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-maserati.png" style="height:38px" width="138" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-jaguar.png" style="height:39px" width="131" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-land-rover.png" style="height:43px" width="107" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-chronopost.png" style="height:52px" width="65" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-panzani.png" style="height:38px" width="136" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-honoris.png" style="height:36px" width="154" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-cimr.png" style="height:38px" width="136" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"><img src="img/c-menara.png" style="height:36px" width="148" height="56" decoding="async" alt="" aria-hidden="true" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="band" id="process" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+  <div class="sec-h"><span class="eyebrow mono">Le parcours</span><h2>Comment ça marche<span class="dot">.</span></h2></div>
+  <ol class="how" style="list-style:none;margin:0;padding:0">
+    <li class="st me"><span class="n">01</span><span class="t">Vous · 1 min</span><b>Vous réservez votre créneau</b><p>Dans le calendrier, à la date et à l’heure qui vous conviennent.</p></li>
+    <li class="st me"><span class="n">02</span><span class="t">Vous · tout de suite</span><b>Vous recevez la confirmation</b><p>Par e-mail, avec le lien de la visio.</p></li>
+    <li class="st"><span class="n">03</span><span class="t">Nous · avant la séance</span><b>Nous préparons votre séance</b><p>Votre consultant étudie votre tunnel de vente et la place des agents IA.</p></li>
+    <li class="st"><span class="n">04</span><span class="t">Nous · 1 h</span><b>Nous vous présentons votre plan</b><p>En visio, avec votre consultant.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="eyebrow mono">Ce que votre consultant fait avec vous</span><h2>Votre tunnel d’abord. <em class="acc">L’IA ensuite</em><span class="dot">.</span></h2><p>Tout le monde se demande comment utiliser l’IA pour gagner des clients. La réponse ne commence pas par un outil : elle commence par votre tunnel de vente.</p></div>
+  <div class="pillars">
+    <div class="pillar"><span class="k">Analyser</span><h3>Votre tunnel de vente</h3><p>Nous repérons précisément où vos prospects décrochent.</p><ul><li>Leads reçus et sources</li><li>Délais de rappel</li><li>Relances et conversion</li></ul></div>
+    <div class="pillar"><span class="k">Placer</span><h3>Les agents IA, là où ils comptent</h3><p>Aux côtés de vos équipes, aux étapes où ils rapportent vraiment.</p><ul><li>Qualification WhatsApp</li><li>Prise de rendez-vous</li><li>Relances automatiques</li></ul></div>
+    <div class="pillar"><span class="k">Construire</span><h3>Votre plan 2027</h3><p>Un plan fondé sur vos données, pas sur des intuitions.</p><ul><li>Priorités chiffrées</li><li>Budget par canal</li><li>Étapes et indicateurs</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="rdv" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="eyebrow mono">Réservation</span><h2>Choisissez votre <em class="acc">créneau</em><span class="dot">.</span></h2><p>Sélectionnez la date et l’heure de votre séance en visio avec un consultant.</p></div>
+  <div class="cal" id="cal"><div class="ph">Chargement du calendrier…</div></div>
+  <div class="assure">
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Séance en visio avec un consultant</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vous choisissez la date et l’heure</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmation par e-mail</span>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap team">
+  <div class="txt">
+    <span class="eyebrow mono">L’équipe</span>
+    <h2>13 ans à construire la croissance de <em class="acc">grands comptes</em><span class="dot">.</span></h2>
+    <p>Nos consultants combinent stratégie d’acquisition, data et agents IA. Pendant 13 ans, cet accompagnement était réservé à de grands comptes. Aujourd’hui, nous le rendons accessible, pour quelques entreprises seulement.</p>
+    <img class="iso" src="img/iso.webp" alt="Certification ISO 9001" width="90" height="43" loading="lazy" decoding="async">
+  </div>
+  <div class="photo">
+    <img src="img/team.webp" alt="L’équipe ClientX" width="1200" height="375" loading="lazy" decoding="async">
+    <div class="stats"><div class="stat g"><b>4,2 Md DH</b><span>générés pour nos clients</span></div><div class="stat k"><b>13 ans</b><span>aux côtés de grands comptes</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
+  <div class="sec-h left"><span class="eyebrow mono">FAQ</span><h2>Questions <em class="acc">fréquentes</em><span class="dot">.</span></h2></div>
+  <div>
+    <details><summary>Combien de temps dure la séance&nbsp;?</summary><p>Une heure, en visio, avec un consultant ClientX.</p></details>
+    <details><summary>Qui sont les consultants&nbsp;?</summary><p>Des experts seniors en acquisition et en agents IA, qui accompagnent de grands comptes depuis plus de 13 ans.</p></details>
+    <details><summary>Que se passe-t-il après la séance&nbsp;?</summary><p>Vous repartez avec votre plan, prêt à être mis en œuvre. Si vous le souhaitez, nos équipes peuvent vous accompagner dans son exécution.</p></details>
+    <details><summary>Combien de temps prend l’analyse&nbsp;?</summary><p>Quelques jours. C’est pourquoi les créneaux proposés laissent le temps à votre consultant d’étudier votre situation en détail.</p></details>
+    <details><summary>Mes données restent-elles confidentielles&nbsp;?</summary><p>Oui. Elles servent uniquement à préparer votre séance et ne sont jamais partagées.</p></details>
+    <details><summary>Je n’utilise pas encore l’IA. Est-ce pour moi&nbsp;?</summary><p>Oui. La séance commence par votre tunnel de vente : les agents IA n’interviennent que là où ils vous font vraiment gagner des clients.</p></details>
+  </div>
+</div></section>
+
+<section class="band final"><div class="wrap">
+  <div class="bezel"><div class="in">
+    <div class="halo"></div>
+    <span class="eyebrow mono" style="position:relative">Quelques places chaque semaine</span>
+    <h2 style="margin-top:22px">L’accès est <em class="acc">limité</em><span class="dot">.</span></h2>
+    <p>Quelques places sont ouvertes chaque semaine.</p>
+    <a class="btn btn-g btn-lg has-ar" href="#rdv">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div></div>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <span>ClientX · Casablanca · Dubai · Paris · London</span>
+  <a data-wa href="#">Une question ? WhatsApp</a>
+</div></footer>
+<a class="btn btn-g btn-lg has-ar sticky-cta" id="sticky" href="#rdv" aria-hidden="true" tabindex="-1"><span>Réserver mon créneau<small>en 1 minute</small></span><span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<script src="env.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  // Sticky button: shows once the hero card is behind the visitor and slides out whenever a real CTA button is on screen.
+  // One passive scroll listener, throttled to one run per frame (a few rect reads): reliable even on fast flicks.
+  const st = document.getElementById('sticky'), hero = document.querySelector('.book .btn');
+  const btns = [...document.querySelectorAll('.ctas .btn, .book .btn, #rdv, .final .btn')];
+  let queued = false, on = false;
+  const run = () => {
+    queued = false;
+    const h = innerHeight - 84; // the sticky bar occupies the bottom 84px
+    const next = hero.getBoundingClientRect().bottom < 0 && !btns.some(b => { const r = b.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < h; });
+    if (next === on) return;
+    on = next; st.classList.toggle('on', on); st.setAttribute('aria-hidden', on ? 'false' : 'true'); st.tabIndex = on ? 0 : -1;
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); run();
+}
+</script>
+<script>
+{
+  // Calendar: loaded when the visitor gets close to it (lighter first load). The CRM's own script (form_embed.js) sizes the frame to the calendar.
+  // Ad parameters (utm_*, gclid, fbclid) are passed to the calendar so the CRM keeps the source of the booking.
+  const cal = document.getElementById('cal'), box = document.getElementById('rdv');
+  let loaded = false, done = false;
+  function loadCal() {
+    if (loaded) return; loaded = true;
+    const base = CX.CONFIG.booking, q = new URLSearchParams(), utm = CX.store.get('utm') || {};
+    Object.keys(utm).forEach(k => { if (/^(utm_|gclid$|fbclid$)/.test(k)) q.set(k, utm[k]); });
+    const url = base + (q.toString() ? (base.indexOf('?') >= 0 ? '&' : '?') + q.toString() : '');
+    const f = document.createElement('iframe');
+    f.src = url; f.title = 'Calendrier de réservation ClientX';
+    f.id = base.split('/').pop().split('?')[0] + '_' + Date.now(); f.scrolling = 'no';
+    cal.innerHTML = ''; cal.appendChild(f);
+    const sc = document.createElement('script'); sc.src = new URL(base).origin + '/js/form_embed.js'; document.body.appendChild(sc);
+  }
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { loadCal(); io.disconnect(); } }, { rootMargin: '900px 0px' }).observe(box);
+  addEventListener('hashchange', loadCal);
+
+  // Conversion: when the calendar reports a finished booking, the visitor goes to the thank-you page (merci-rdv.html), which counts Lead + Schedule.
+  // Best practice: ALSO set that page as the calendar's redirect URL in the CRM, it does not depend on the widget message.
+  addEventListener('message', e => {
+    try {
+      const d = typeof e.data === 'string' ? e.data : JSON.stringify(e.data);
+      if (!done && /booking-complete/i.test(d)) { done = true; location.href = 'merci-rdv.html'; } // the thank-you page counts the conversion
+    } catch (_) {}
+  });
+}
+</script>
+</body>
+</html>
