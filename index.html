@@ -178,6 +178,12 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
 .cal iframe{display:block;width:100%;height:700px;border:0;overflow:hidden;border-radius:22px;background:#fff}
 .cal .ph{min-height:420px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:24px}
 @media(max-width:600px){.cal{padding:4px;border-radius:22px}.cal iframe{border-radius:18px}}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1000px;margin-inline:auto}
+.vid{position:relative;display:block;padding:0;border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:#0a0a0a;aspect-ratio:9/16;cursor:pointer}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--green);color:var(--onbrand);display:grid;place-items:center;box-shadow:0 10px 30px -6px rgb(0 0 0/.45);transition:transform .15s}
+.vid:hover .pl{transform:scale(1.08)}
+@media(max-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -230,7 +236,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
 <section class="band hero"><div class="paper"></div><div class="halo a"></div><div class="halo b"></div>
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">4,2 milliards de dirhams générés pour nos clients depuis 2013</span>
+      <span class="eyebrow">5 milliards de dirhams générés pour nos clients depuis 2013</span>
       <h1><span class="l">Pour la première fois,</span><span class="l">nos <span class="hl"><i></i>consultants<b></b></span></span><span class="l">ouvrent leur <em class="acc">agenda</em><span class="dot">.</span><span class="sticker stk">Accès limité</span></span></h1>
       <p class="lead">Ils auditent votre tunnel de vente, identifient où les agents IA vous feront gagner des clients, et construisent avec vous votre plan d’acquisition 2027.</p>
       <div class="ctas">
@@ -243,7 +249,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     <div class="bezel book" id="book">
       <div class="in">
         <div class="top"><span class="label">Votre séance</span><span class="tag">Places limitées</span></div>
-        <h3>Réservez votre créneau</h3>
+        <h3>Votre plan de croissance 2027</h3>
         <ul class="bk">
           <li><div><b>Séance en visio</b><small>Avec un consultant ClientX</small></div></li>
           <li><div><b>Vous choisissez la date et l’heure</b><small>Dans le calendrier, en 1 minute</small></div></li>
@@ -260,13 +266,23 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   </div>
 </section>
 
+<section class="band" id="videos" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+  <div class="sec-h"><span class="eyebrow mono">En vidéo</span><h2>Découvrez le plan <em class="acc">en vidéo</em><span class="dot">.</span></h2></div>
+  <div class="vids">
+    <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307486/M01_i1ozo2.mp4" aria-label="Lire la vidéo 1"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307486/M01_i1ozo2.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>
+    <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307481/M02_hjyrom.mp4" aria-label="Lire la vidéo 2"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307481/M02_hjyrom.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>
+    <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307463/R01_lgitju.mp4" aria-label="Lire la vidéo 3"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307463/R01_lgitju.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>
+    <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307462/R02_ttreg1.mp4" aria-label="Lire la vidéo 4"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307462/R02_ttreg1.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>
+  </div>
+</div></section>
+
 <section class="band" id="process" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
   <div class="sec-h"><span class="eyebrow mono">Le parcours</span><h2>Comment ça marche<span class="dot">.</span></h2></div>
   <ol class="how" style="list-style:none;margin:0;padding:0">
     <li class="st me"><span class="n">01</span><span class="t">Vous · 1 min</span><b>Vous réservez votre créneau</b><p>Dans le calendrier, à la date et à l’heure qui vous conviennent.</p></li>
     <li class="st me"><span class="n">02</span><span class="t">Vous · tout de suite</span><b>Vous recevez la confirmation</b><p>Par e-mail, avec le lien de la visio.</p></li>
-    <li class="st"><span class="n">03</span><span class="t">Nous · avant la séance</span><b>Nous préparons votre séance</b><p>Votre consultant étudie votre tunnel de vente et la place des agents IA.</p></li>
-    <li class="st"><span class="n">04</span><span class="t">Nous · 1 h</span><b>Nous vous présentons votre plan</b><p>En visio, avec votre consultant.</p></li>
+    <li class="st"><span class="n">03</span><span class="t">Nous · 5 jours ouvrés</span><b>Nous préparons votre séance</b><p>Votre consultant étudie votre tunnel de vente et la place des agents IA.</p></li>
+    <li class="st"><span class="n">04</span><span class="t">Nous · 90 min</span><b>Nous vous présentons votre plan</b><p>En visio, avec votre consultant.</p></li>
   </ol>
 </div></section>
 
@@ -298,17 +314,17 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   </div>
   <div class="photo">
     <img src="img/team.webp" alt="L’équipe ClientX" width="1200" height="375" loading="lazy" decoding="async">
-    <div class="stats"><div class="stat g"><b>4,2 Md DH</b><span>générés pour nos clients</span></div><div class="stat k"><b>13 ans</b><span>aux côtés de grands comptes</span></div></div>
+    <div class="stats"><div class="stat g"><b>5 Md DH</b><span>générés pour nos clients</span></div><div class="stat k"><b>13 ans</b><span>aux côtés de grands comptes</span></div></div>
   </div>
 </div></section>
 
 <section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
   <div class="sec-h left"><span class="eyebrow mono">FAQ</span><h2>Questions <em class="acc">fréquentes</em><span class="dot">.</span></h2></div>
   <div>
-    <details><summary>Combien de temps dure la séance&nbsp;?</summary><p>Une heure, en visio, avec un consultant ClientX.</p></details>
+    <details><summary>Combien de temps dure la séance&nbsp;?</summary><p>90 minutes, en visio, avec un consultant ClientX.</p></details>
     <details><summary>Qui sont les consultants&nbsp;?</summary><p>Des experts seniors en acquisition et en agents IA, qui accompagnent de grands comptes depuis plus de 13 ans.</p></details>
     <details><summary>Que se passe-t-il après la séance&nbsp;?</summary><p>Vous repartez avec votre plan, prêt à être mis en œuvre. Si vous le souhaitez, nos équipes peuvent vous accompagner dans son exécution.</p></details>
-    <details><summary>Combien de temps prend l’analyse&nbsp;?</summary><p>Quelques jours. C’est pourquoi les créneaux proposés laissent le temps à votre consultant d’étudier votre situation en détail.</p></details>
+    <details><summary>Combien de temps prend l’analyse&nbsp;?</summary><p>5 jours ouvrés. C’est pourquoi les créneaux proposés laissent le temps à votre consultant d’étudier votre situation en détail.</p></details>
     <details><summary>Mes données restent-elles confidentielles&nbsp;?</summary><p>Oui. Elles servent uniquement à préparer votre séance et ne sont jamais partagées.</p></details>
     <details><summary>Je n’utilise pas encore l’IA. Est-ce pour moi&nbsp;?</summary><p>Oui. La séance commence par votre tunnel de vente : les agents IA n’interviennent que là où ils vous font vraiment gagner des clients.</p></details>
   </div>
@@ -379,6 +395,19 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     } catch (_) {}
   });
 }
+</script>
+<script>
+// Videos: nothing is downloaded until a visitor taps one; only one plays at a time.
+document.querySelectorAll('.vid').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.vid video').forEach(function (v) { v.pause(); });
+    if (b.querySelector('video')) return;
+    var v = document.createElement('video');
+    v.src = b.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('playsinline', ''); b.querySelector('.pl').remove(); b.appendChild(v);
+    if (window.CX && CX.track) try { CX.track('video_play'); } catch (e) {}
+  });
+});
 </script>
 </body>
 </html>
