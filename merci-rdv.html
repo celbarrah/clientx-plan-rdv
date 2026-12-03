@@ -27,48 +27,14 @@
 .btn-g{background:var(--green);border-color:var(--green);color:var(--onbrand)}
 .btn-g:hover{background:#2bb82b}
 </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1250950373673981');
-fbq('track', 'PageView');
-</script>
-<!-- End Meta Pixel Code -->
-<!-- LinkedIn Insight Tag -->
-<script type="text/javascript">
-_linkedin_partner_id = "10832177";
-window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-</script><script type="text/javascript">
-(function(l) {
-if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
-window.lintrk.q=[]}
-var s = document.getElementsByTagName("script")[0];
-var b = document.createElement("script");
-b.type = "text/javascript";b.async = true;
-b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
-</script>
-<!-- End LinkedIn Insight Tag -->
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18408309913"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18408309913');
-</script>
-<!-- End Google tag -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WGJ3SDLL');</script>
+<!-- End Google Tag Manager -->
 </head>
 <body class="pg">
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1250950373673981&ev=PageView&noscript=1" /><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10832177&fmt=gif" /></noscript>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGJ3SDLL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html" aria-label="ClientX"><img class="ld" src="img/logo.png" alt="ClientX" width="152" height="32"></a>
 </div></header>
@@ -98,8 +64,6 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   if (first && first.indexOf('{{') < 0) document.getElementById('t').textContent = 'Merci ' + first + ', votre rendez-vous est confirmé.';
   // Conversion: Lead + Schedule (Meta), generate_lead + schedule (Google / GTM), counted once per browser: a reload does not count again.
   if (!CX.store.get('booking_tracked')) { CX.store.set('booking_tracked', true); CX.track('booking');
-    // Google Ads conversion (label given by Radouane), counted once per browser like the Meta Schedule. No value: a booking is not a sale.
-    if (typeof gtag === 'function') gtag('event', 'conversion', { 'send_to': 'AW-18408309913/qPLmCPeQ88MdEJmJ4slE' });
   }
 }
 </script>

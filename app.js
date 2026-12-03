@@ -105,57 +105,23 @@ window.CX = (function () {
   /* Tout ce qui décrit l'origine du lead, prêt à être joint au webhook */
   const attribution = () => Object.assign({}, store.get('utm') || {}, { fbp: cookie('_fbp'), fbc: cookie('_fbc') || ((store.get('utm') || {}).fbclid ? 'fb.1.' + Date.now() + '.' + store.get('utm').fbclid : ''), _ga: cookie('_ga') });
 
-  /* ---- Suivi : pixel(s) Meta, Google Tag Manager, tag Google. Chargés après l'affichage de la page, sur toutes les pages.
-     Rien n'est chargé tant que l'identifiant correspondant est vide dans env.js. ---- */
-  const clean = v => String(v || '').replace(/[^A-Za-z0-9-]/g, '');
-  const PIXELS = String(CONFIG.metaPixel).split(',').map(clean).filter(Boolean);
-  const GTM = clean(CONFIG.gtm), GTAG = clean(CONFIG.googleTag);
+  /* ---- Suivi : Google Tag Manager (GTM-WGJ3SDLL) est installé dans le <head> de chaque page. Meta, Google Ads et LinkedIn se règlent dans GTM. ---- */
   window.dataLayer = window.dataLayer || [];
-  const META_IN_PAGE = typeof window.fbq === 'function'; // pixel already written in the page <head>: use it, never start a second one
-  if (PIXELS.length && !META_IN_PAGE) {
-    /* le stub met les événements en file d'attente : un Purchase déclenché au chargement n'est jamais perdu */
-    const n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-    window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-    PIXELS.forEach(id => n('init', id)); n('track', 'PageView');
-  }
-  if (GTAG) {
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date()); window.gtag('config', GTAG);
-  }
-  if (GTM) window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  function loadTags() {
-    const add = src => { const el = document.createElement('script'); el.async = true; el.src = src; document.head.appendChild(el); };
-    if (PIXELS.length && !META_IN_PAGE) add('https://connect.facebook.net/en_US/fbevents.js');
-    if (GTM) add('https://www.googletagmanager.com/gtm.js?id=' + GTM);
-    if (GTAG) add('https://www.googletagmanager.com/gtag/js?id=' + GTAG);
-  }
-  if (PIXELS.length || GTM || GTAG) {
-    if (document.readyState === 'complete') loadTags();
-    else window.addEventListener('load', () => (window.requestIdleCallback ? requestIdleCallback(loadTags, { timeout: 2500 }) : setTimeout(loadTags, 200)));
-  }
 
   /* Événements du parcours (un seul appel : Meta, GTM/dataLayer et tag Google reçoivent chacun le leur) :
        checkout  = clic sur « Payer » (coordonnées saisies) → Meta Lead + InitiateCheckout ; GA4 generate_lead + begin_checkout
        purchase  = retour de paiement                       → Meta Purchase ; GA4 purchase
        booking   = créneau réservé                          → Meta Schedule ; GA4 schedule
      Dans GTM, déclencheurs « Événement personnalisé » portant ces noms ; les valeurs sont dans le dataLayer (value, currency, items…). */
-  const META_EVENTS = { checkout: ['Lead', 'InitiateCheckout'], purchase: ['Purchase'], booking: ['Schedule'], brief_complete: ['CompleteRegistration'] };
   const GA_EVENTS = { checkout: ['generate_lead', 'begin_checkout'], purchase: ['purchase'], booking: ['schedule'], brief_complete: ['generate_lead'] };
   function track(event, o) {
     const order = o && typeof o === 'object' ? o : null;
     const value = order ? order.ttc : (typeof o === 'number' ? o : undefined);
     const base = value ? { value, currency: 'MAD' } : {};
-    try {
-      if (window.fbq) (META_EVENTS[event] || []).forEach(name => {
-        const p = Object.assign({}, base, order ? { content_name: order.name, content_ids: [order.offer], content_type: 'product' } : {});
-        if (order && order.id) window.fbq('track', name, p, { eventID: order.id + '_' + name }); else window.fbq('track', name, p);
-      });
-    } catch (e) {}
     (GA_EVENTS[event] || []).forEach(name => {
       const p = Object.assign({}, base);
       if (order) { p.items = [{ item_id: order.offer, item_name: order.name, price: order.ttc, quantity: 1 }]; if (name === 'purchase' && order.id) p.transaction_id = order.id; }
-      try { if (window.gtag && GTAG) window.gtag('event', name, p); } catch (e) {}
-      try { if (GTM) window.dataLayer.push(Object.assign({ event: name }, p)); } catch (e) {}
+      try { window.dataLayer.push(Object.assign({ event: name }, p)); } catch (e) {}
     });
   }
 
