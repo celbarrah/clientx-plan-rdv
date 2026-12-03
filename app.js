@@ -111,7 +111,8 @@ window.CX = (function () {
   const PIXELS = String(CONFIG.metaPixel).split(',').map(clean).filter(Boolean);
   const GTM = clean(CONFIG.gtm), GTAG = clean(CONFIG.googleTag);
   window.dataLayer = window.dataLayer || [];
-  if (PIXELS.length) {
+  const META_IN_PAGE = typeof window.fbq === 'function'; // pixel already written in the page <head>: use it, never start a second one
+  if (PIXELS.length && !META_IN_PAGE) {
     /* le stub met les événements en file d'attente : un Purchase déclenché au chargement n'est jamais perdu */
     const n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
     window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
@@ -124,7 +125,7 @@ window.CX = (function () {
   if (GTM) window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   function loadTags() {
     const add = src => { const el = document.createElement('script'); el.async = true; el.src = src; document.head.appendChild(el); };
-    if (PIXELS.length) add('https://connect.facebook.net/en_US/fbevents.js');
+    if (PIXELS.length && !META_IN_PAGE) add('https://connect.facebook.net/en_US/fbevents.js');
     if (GTM) add('https://www.googletagmanager.com/gtm.js?id=' + GTM);
     if (GTAG) add('https://www.googletagmanager.com/gtag/js?id=' + GTAG);
   }
@@ -138,8 +139,8 @@ window.CX = (function () {
        purchase  = retour de paiement                       → Meta Purchase ; GA4 purchase
        booking   = créneau réservé                          → Meta Schedule ; GA4 schedule
      Dans GTM, déclencheurs « Événement personnalisé » portant ces noms ; les valeurs sont dans le dataLayer (value, currency, items…). */
-  const META_EVENTS = { checkout: ['Lead', 'InitiateCheckout'], purchase: ['Purchase'], booking: ['Lead', 'Schedule'], brief_complete: ['CompleteRegistration'] };
-  const GA_EVENTS = { checkout: ['generate_lead', 'begin_checkout'], purchase: ['purchase'], booking: ['generate_lead', 'schedule'], brief_complete: ['generate_lead'] };
+  const META_EVENTS = { checkout: ['Lead', 'InitiateCheckout'], purchase: ['Purchase'], booking: ['Schedule'], brief_complete: ['CompleteRegistration'] };
+  const GA_EVENTS = { checkout: ['generate_lead', 'begin_checkout'], purchase: ['purchase'], booking: ['schedule'], brief_complete: ['generate_lead'] };
   function track(event, o) {
     const order = o && typeof o === 'object' ? o : null;
     const value = order ? order.ttc : (typeof o === 'number' ? o : undefined);
@@ -153,7 +154,7 @@ window.CX = (function () {
     (GA_EVENTS[event] || []).forEach(name => {
       const p = Object.assign({}, base);
       if (order) { p.items = [{ item_id: order.offer, item_name: order.name, price: order.ttc, quantity: 1 }]; if (name === 'purchase' && order.id) p.transaction_id = order.id; }
-      try { if (window.gtag) window.gtag('event', name, p); } catch (e) {}
+      try { if (window.gtag && GTAG) window.gtag('event', name, p); } catch (e) {}
       try { if (GTM) window.dataLayer.push(Object.assign({ event: name }, p)); } catch (e) {}
     });
   }

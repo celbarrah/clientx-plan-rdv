@@ -8,7 +8,8 @@ Landing page that sells one thing: a booked appointment. No payment, no brief. T
 - `_disabled/`: pages of the paid version (order page, brief, calendar page, payment thank-you, brief server function). Nothing in it is published.
 
 ## Conversion
-A finished booking = Meta **Lead** + **Schedule**, Google / GTM `generate_lead` + `schedule`, fired on `merci-rdv.html`.
+A finished booking = one Meta **Schedule** event and one Google `schedule` event, fired once per browser on `merci-rdv.html`. No Lead event.
+The Meta, LinkedIn and Google (AW-18408309913) tags are written in the `<head>` of `index.html` and `merci-rdv.html`: keep `META_PIXEL_ID` and `GOOGLE_TAG_ID` empty on Cloudflare to avoid double loading. A Google Ads conversion label for appointments is still to be added on `merci-rdv.html`.
 In the CRM, set the calendar's redirect after booking to `https://<your-domain>/merci-rdv.html?first_name={{contact.first_name}}` (use the CRM's own merge field). The page also opens by itself if the calendar widget announces a booking (message `booking-complete`).
 
 ## Deploy on Cloudflare Pages (not a Worker)
