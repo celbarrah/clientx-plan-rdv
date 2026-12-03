@@ -97,7 +97,10 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   const first = (q.get('first_name') || '').trim();
   if (first && first.indexOf('{{') < 0) document.getElementById('t').textContent = 'Merci ' + first + ', votre rendez-vous est confirmé.';
   // Conversion: Lead + Schedule (Meta), generate_lead + schedule (Google / GTM), counted once per browser: a reload does not count again.
-  if (!CX.store.get('booking_tracked')) { CX.store.set('booking_tracked', true); CX.track('booking'); }
+  if (!CX.store.get('booking_tracked')) { CX.store.set('booking_tracked', true); CX.track('booking');
+    // Google Ads conversion (label given by Radouane), counted once per browser like the Meta Schedule. No value: a booking is not a sale.
+    if (typeof gtag === 'function') gtag('event', 'conversion', { 'send_to': 'AW-18408309913/qPLmCPeQ88MdEJmJ4slE' });
+  }
 }
 </script>
 </body>
