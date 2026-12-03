@@ -178,13 +178,13 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
 .cal iframe{display:block;width:100%;height:700px;border:0;overflow:hidden;border-radius:22px;background:#fff}
 .cal .ph{min-height:420px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:24px}
 @media(max-width:600px){.cal{padding:4px;border-radius:22px}.cal iframe{border-radius:18px}}
-.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1000px;margin-inline:auto}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1120px;margin-inline:auto}
 .vid{position:relative;display:block;padding:0;border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:#0a0a0a;aspect-ratio:9/16;cursor:pointer}
 .vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.vid .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--green);color:var(--onbrand);display:grid;place-items:center;box-shadow:0 10px 30px -6px rgb(0 0 0/.45);transition:transform .15s}
-.vid .nm{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;text-align:left;color:#fff;font-weight:600;font-size:15px;letter-spacing:-.01em;background:linear-gradient(180deg,transparent,rgb(0 0 0/.7));pointer-events:none}
+.vid .pl{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--green);color:var(--onbrand);display:grid;place-items:center;box-shadow:0 10px 30px -6px rgb(0 0 0/.45);transition:transform .15s}
+.vid .nm{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 16px;text-align:left;color:#fff;font-weight:600;font-size:17px;letter-spacing:-.01em;background:linear-gradient(180deg,transparent,rgb(0 0 0/.7));pointer-events:none}
 .vid:hover .pl{transform:scale(1.08)}
-@media(max-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:760px){.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-16px;padding:2px 16px 14px;scrollbar-width:none}.vids::-webkit-scrollbar{display:none}.vid{flex:0 0 76%;scroll-snap-align:center}}
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WGJ3SDLL');</script>
@@ -219,7 +219,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
         <h3>Votre plan de croissance 2027</h3>
         <ul class="bk">
           <li><div><b>Analyse de votre tunnel de vente</b><small>Votre coût par client, canal par canal</small></div></li>
-          <li><div><b>Votre plan d’action sur 90 jours</b><small>Vos priorités, chiffrées</small></div></li>
+          <li><div><b>Vos priorités et votre stratégie d’acquisition pour 2027</b><small>Chiffrées, étape par étape</small></div></li>
           <li><div><b>Les agents IA à mettre en place</b><small>Et dans quel ordre</small></div></li>
           <li><div><b>Votre plan présenté en visio</b><small>Par votre consultant, au créneau de votre choix</small></div></li>
         </ul>
@@ -244,12 +244,11 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
 </div></section>
 
 <section class="band" id="videos" style="padding-top:0"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow mono">Le mot de nos consultants</span><h2>Pourquoi préparer 2027 <em class="acc">dès maintenant</em><span class="dot">.</span></h2><p>En quelques minutes, Mehdi et Radouane vous expliquent ce que vous gagnez à préparer 2027 avec ClientX, et comment la séance se déroule.</p></div>
+  <div class="sec-h"><span class="eyebrow mono">Le mot de nos consultants</span><h2>Pourquoi préparer 2027 <em class="acc">dès maintenant</em><span class="dot">.</span></h2><p>En quelques minutes, Mehdi, Radouane et Reda vous expliquent ce que vous gagnez à préparer 2027 avec ClientX, et comment la séance se déroule.</p></div>
   <div class="vids">
     <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307486/M01_i1ozo2.mp4" aria-label="Lire la vidéo de Mehdi"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307486/M01_i1ozo2.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="nm">Mehdi</span></button>
     <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307463/R01_lgitju.mp4" aria-label="Lire la vidéo de Radouane"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307463/R01_lgitju.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="nm">Radouane</span></button>
-    <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307481/M02_hjyrom.mp4" aria-label="Lire la vidéo de Mehdi"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307481/M02_hjyrom.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="nm">Mehdi</span></button>
-    <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307462/R02_ttreg1.mp4" aria-label="Lire la vidéo de Radouane"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307462/R02_ttreg1.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="nm">Radouane</span></button>
+    <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_900/v1796322634/ClientX_Plan_2027_-_V5_La_question_que_tout_le_monde_se_pose_-_Reda_v1_yufyqg.mp4" aria-label="Lire la vidéo de Reda"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_720,c_limit,q_auto/v1796322634/ClientX_Plan_2027_-_V5_La_question_que_tout_le_monde_se_pose_-_Reda_v1_yufyqg.jpg" alt="" width="360" height="640" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="nm">Reda</span></button>
   </div>
   <div class="vcta" style="display:flex;justify-content:center;margin-top:28px"><a class="btn btn-g btn-lg has-ar" href="#rdv">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div></section>

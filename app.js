@@ -15,7 +15,7 @@ window.CX = (function () {
     },
     payment: {               // liens de paiement Payzone (CRM ClientX.ma > Paiements > Liens de paiement)
       diag: 'https://link.clientx.ai/payment-link/6b0990b221a48a3872d29ce7', // Diagnostic, 990 DH TTC
-      plan: 'https://link.clientx.ai/payment-link/6b098ffb906a8b62055da3aa'  // Diagnostic + Plan 90 jours, 2 490 DH TTC
+      plan: 'https://link.clientx.ai/payment-link/6b0990b221a48a3872d29ce7'  // Plan de croissance 2027, 990 DH TTC (unused on this appointment page)
     },
     booking: 'https://link.clientx.ai/widget/booking/pK7FJ79TukZFw5XHbGYT' // calendrier « Consultation 1 h » (Reda et Younes)
   };
@@ -24,8 +24,8 @@ window.CX = (function () {
   const OFFERS = {
     diag: { id: 'diag', name: 'Diagnostic', price: 990, call: 'Séance de 60 min', delay: 'après quelques jours d’analyse',
       items: ['Analyse de votre tunnel de vente', 'Votre coût par client, canal par canal', 'Vos 3 priorités, chiffrées', 'Séance de 60 min avec un consultant'] },
-    plan: { id: 'plan', name: 'Diagnostic + Plan 90 jours', price: 2490, call: 'Séance de 90 min', delay: 'après quelques jours d’analyse',
-      items: ['Tout le diagnostic', 'Votre plan d’action sur 90 jours', 'Les agents IA à mettre en place, et dans quel ordre', 'Séance de 90 min avec un consultant'] }
+    plan: { id: 'plan', name: 'Plan de croissance 2027', price: 990, call: 'Séance de 90 min', delay: 'après quelques jours d’analyse',
+      items: ['Tout le diagnostic', 'Vos priorités et votre stratégie d’acquisition pour 2027', 'Les agents IA à mettre en place, et dans quel ordre', 'Séance de 90 min avec un consultant'] }
   };
   const TVA = 0.2;
   const ht = ttc => ttc / (1 + TVA);
