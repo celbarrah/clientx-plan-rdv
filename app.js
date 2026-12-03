@@ -17,7 +17,7 @@ window.CX = (function () {
       diag: 'https://link.clientx.ai/payment-link/6b0990b221a48a3872d29ce7', // Diagnostic, 990 DH TTC
       plan: 'https://link.clientx.ai/payment-link/6b098ffb906a8b62055da3aa'  // Diagnostic + Plan 90 jours, 2 490 DH TTC
     },
-    booking: 'https://link.clientx.ai/widget/booking/7RrLp1LUYbmUYBpxZ2dw' // calendrier « Consultation 1 h » (Reda et Younes)
+    booking: 'https://link.clientx.ai/widget/booking/pK7FJ79TukZFw5XHbGYT' // calendrier « Consultation 1 h » (Reda et Younes)
   };
 
   /* Prix TTC (TVA 20 % comprise). Le HT est calculé : 990 TTC = 825 HT, 2 490 TTC = 2 075 HT. */
