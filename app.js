@@ -129,7 +129,7 @@ window.CX = (function () {
      l'URL secrète du Chat reste côté serveur). Résout au plus après 1,8 s : la page peut ensuite changer sans attendre. */
   function send(event, data) {
     track(event, data && data.order ? data.order : undefined);
-    const body = JSON.stringify(Object.assign({ event, source: 'clientx-plan-2027', at: new Date().toISOString(), page: location.href, referrer: store.get('referrer') || document.referrer || '', utm: attribution(), utm_first: store.get('utm_first') || {} }, data));
+    const body = JSON.stringify(Object.assign({ event, source: 'clientx-plan-rdv', at: new Date().toISOString(), page: location.href, referrer: store.get('referrer') || document.referrer || '', utm: attribution(), utm_first: store.get('utm_first') || {} }, data));
     const post = url => fetch(url, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body }).catch(() => ({ failed: true }));
     const jobs = [];
     if (CONFIG.webhook) jobs.push(post(CONFIG.webhook)); else { try { console.warn('[ClientX] webhook vide : "' + event + '" non envoyé au CRM'); } catch (e) {} }

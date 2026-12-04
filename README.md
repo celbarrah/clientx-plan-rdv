@@ -1,11 +1,13 @@
 # clientx-plan-rdv · ClientX Plan 2027 (appointment landing page)
 
-Landing page that sells one thing: a booked appointment. No payment, no brief. The booking calendar (CRM "Consultation 1 h") is on the page.
+Landing page whose goal is a booked appointment, in two steps: (1) a 4-step brief on the home page (`#brief`: first name, last name, e-mail, phone, then company, acquisition and goals), (2) `rdv.html`, the booking calendar, pre-filled with the visitor's details. Then `merci-rdv.html`.
+
+On the last brief step the lead (with all UTMs) is sent to the CRM inbound webhook (`WEBHOOK_URL`, set in `env.js`) and to `functions/api/notify.js` (`/api/notify`), which posts the brief to the team Google Chat space. The CRM is not called through its API: contact and opportunity are handled by the CRM workflow behind the webhook.
 
 ## Pages
 - `index.html`: the landing page with the calendar (loads when the visitor scrolls near it, receives the ad parameters `utm_*`, `gclid`, `fbclid`).
 - `merci-rdv.html`: thank-you page for the appointment. It counts the conversion once per browser.
-- `_disabled/`: pages of the paid version (order page, brief, calendar page, payment thank-you, brief server function). Nothing in it is published.
+- `_disabled/`: pages of the paid version (order page, brief, calendar page, payment thank-you). Nothing in it is published.
 
 ## Conversion
 A finished booking = one Meta **Schedule** event and one Google `schedule` event, fired once per browser on `merci-rdv.html`. No Lead event.

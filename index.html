@@ -185,6 +185,52 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
 .vid .nm{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 16px;text-align:left;color:#fff;font-weight:600;font-size:17px;letter-spacing:-.01em;background:linear-gradient(180deg,transparent,rgb(0 0 0/.7));pointer-events:none}
 .vid:hover .pl{transform:scale(1.08)}
 @media(max-width:760px){.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-16px;padding:2px 16px 14px;scrollbar-width:none}.vids::-webkit-scrollbar{display:none}.vid{flex:0 0 76%;scroll-snap-align:center}}
+
+/* ---- Brief (page d'accueil) ---- */
+#brief{scroll-margin-top:84px}
+.bf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);max-width:1180px;margin-inline:auto;align-items:start}
+.bf-side{position:sticky;top:100px}
+.bf-side h2{font-size:clamp(30px,4vw,46px);line-height:1.04;letter-spacing:-.04em;margin:14px 0 14px}
+.bf-side .lead{font-size:clamp(16px,1.5vw,18px);max-width:44ch}
+.bf-side ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.bf-side li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-size:15.5px;color:var(--ink2)}
+.bf-side li svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--green);color:#04200a;margin-top:1px}
+.bf-side li b{display:block;color:var(--ink);font-weight:600}
+.bf-lock{display:flex;gap:10px;align-items:center;margin-top:28px;padding:14px 16px;border:1px solid var(--line2);border-radius:16px;background:var(--soft);font-size:13.5px;color:var(--mute)}
+.bf-lock svg{width:18px;height:18px;flex:none;color:var(--green2)}
+.bf-card.bezel>.in{padding:clamp(20px,3.4vw,40px)}
+.bf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.bf-top b{color:var(--ink);font-weight:600}
+.bf-card .prog{height:6px;margin:12px 0 16px}
+.bf-card .prog i{background:linear-gradient(90deg,var(--green),#7cf07c)}
+.bf-card .steps{justify-content:flex-start;gap:8px;margin:0 0 26px;flex-wrap:wrap}
+.bf-card .steps span{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1.5px solid var(--line2);border-radius:999px;background:#fff;color:var(--mute);font-size:11px}
+.bf-card .steps span.done{color:var(--ink2)}
+.bf-card .steps span.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bf-card .screen h3{font-size:clamp(23px,2.6vw,30px);letter-spacing:-.035em;font-weight:600;margin:0 0 6px}
+.bf-card .screen .small{font-size:15px;margin-bottom:26px}
+.bf-card .fld{margin-bottom:26px}
+.bf-card label.q{font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.bf-card .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.bf-card .opt{min-height:56px;padding:12px 16px;border:1.5px solid rgb(10 10 10/.22);border-radius:16px;font-size:15.5px;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
+.bf-card .opt:hover{border-color:rgb(10 10 10/.55)}
+.bf-card .opt input{width:20px;height:20px}
+.bf-card .opt:has(input:checked){border-color:var(--green2);background:rgb(50 220 50/.13);box-shadow:0 0 0 3px rgb(50 220 50/.18)}
+.bf-card input[type=text],.bf-card input[type=email],.bf-card input[type=tel],.bf-card textarea{width:100%;border:1.5px solid rgb(10 10 10/.22);border-radius:16px;min-height:58px;padding:15px 18px;font:inherit;font-size:16.5px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.bf-card textarea{min-height:120px;resize:vertical}
+.bf-card input:focus,.bf-card textarea:focus{outline:0;border-color:var(--green2);box-shadow:0 0 0 4px rgb(50 220 50/.18)}
+.bf-card .count{font-size:13px;color:var(--mute);text-align:right;margin-top:4px}
+.bf-card .actions{margin-top:8px;padding-top:22px;border-top:1px solid var(--line);align-items:center}
+.bf-card .actions .btn{min-height:56px;padding:0 28px;font-size:16.5px}
+.bf-card .btn-g{background:var(--green);border-color:var(--green);color:var(--onbrand)}
+.bf-card .btn-g:hover{background:#2bb82b}
+.bf-card .btn[disabled]{opacity:.7;cursor:wait}
+.bf-foot{margin-top:14px;font-size:13px;color:var(--mute);text-align:center}
+.bf-card .screen{animation:bfin .28s ease}
+@keyframes bfin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bf-card .screen{animation:none}}
+@media(max-width:900px){.bf{grid-template-columns:minmax(0,1fr)}.bf-side{position:static}.bf-side ul,.bf-lock{display:none}}
+@media(max-width:600px){.bf-card .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bf-card .opt{padding:11px 12px;font-size:14.5px;min-height:54px}.bf-card .actions .btn{flex:1;justify-content:center;padding:0 16px}.bf-card .steps span{padding:6px 10px}}
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WGJ3SDLL');</script>
@@ -196,7 +242,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
 <!-- End Google Tag Manager (noscript) -->
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html" aria-label="ClientX"><img class="ld" src="img/logo.png" alt="ClientX" width="152" height="32"></a>
-  <nav class="navlinks"><a class="hide-m" href="#process">Comment ça marche</a><a class="hide-m" href="#rdv">Réserver</a><a class="hide-m" href="#faq">FAQ</a><a class="btn btn-g btn-s has-ar" href="#rdv"><span class="hide-m">Réserver mon créneau</span><span class="show-m">Réserver</span><span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></nav>
+  <nav class="navlinks"><a class="hide-m" href="#process">Comment ça marche</a><a class="hide-m" href="#brief">Réserver</a><a class="hide-m" href="#faq">FAQ</a><a class="btn btn-g btn-s has-ar" href="#brief"><span class="hide-m">Réserver mon créneau</span><span class="show-m">Réserver</span><span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></nav>
 </div></header>
 
 <main>
@@ -207,7 +253,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
       <h1><span class="l">Pour la première fois,</span><span class="l">nos <span class="hl"><i></i>consultants<b></b></span></span><span class="l">ouvrent leur <em class="acc">agenda</em><span class="dot">.</span><span class="sticker stk">Accès limité</span></span></h1>
       <p class="lead">Ils auditent votre tunnel de vente, identifient où les agents IA vous feront gagner des clients, et construisent avec vous votre plan d’acquisition 2027.</p>
       <div class="ctas">
-        <a class="btn btn-g btn-lg has-ar" href="#rdv">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-g btn-lg has-ar" href="#brief">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <span class="limit"><i></i>Réservation en 1 minute · séance en visio</span>
       </div>
       <div class="quote-mini"><img src="img/joris.webp" alt="Joris Blot" width="52" height="52" fetchpriority="high"><div><q>« Ici, l’intuition s’arrête là où commence la data. »</q><span>Joris Blot, co-fondateur, ClientX</span></div></div>
@@ -223,7 +269,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
           <li><div><b>Les agents IA à mettre en place</b><small>Et dans quel ordre</small></div></li>
           <li><div><b>Votre plan présenté en visio</b><small>Par votre consultant, au créneau de votre choix</small></div></li>
         </ul>
-        <a class="btn btn-g btn-lg btn-block has-ar" href="#rdv" style="justify-content:space-between">Choisir mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-g btn-lg btn-block has-ar" href="#brief" style="justify-content:space-between">Choisir mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <p class="secure"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Réservation en ligne · quelques places chaque semaine</p>
       </div>
     </div>
@@ -250,7 +296,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
     <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_720/v1796307463/R01_lgitju.mp4" aria-label="Lire la vidéo de Radouane"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_540,c_limit,q_auto/v1796307463/R01_lgitju.jpg" alt="" width="270" height="480" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="nm">Radouane</span></button>
     <button type="button" class="vid" data-src="https://res.cloudinary.com/drn1zdkwa/video/upload/q_auto,w_900/v1796322634/ClientX_Plan_2027_-_V5_La_question_que_tout_le_monde_se_pose_-_Reda_v1_yufyqg.mp4" aria-label="Lire la vidéo de Reda"><img src="https://res.cloudinary.com/drn1zdkwa/video/upload/so_1,w_720,c_limit,q_auto/v1796322634/ClientX_Plan_2027_-_V5_La_question_que_tout_le_monde_se_pose_-_Reda_v1_yufyqg.jpg" alt="" width="360" height="640" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="nm">Reda</span></button>
   </div>
-  <div class="vcta" style="display:flex;justify-content:center;margin-top:28px"><a class="btn btn-g btn-lg has-ar" href="#rdv">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+  <div class="vcta" style="display:flex;justify-content:center;margin-top:28px"><a class="btn btn-g btn-lg has-ar" href="#brief">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -262,13 +308,29 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
   </div>
 </div></section>
 
-<section class="band" id="rdv" style="padding-top:0"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow mono">Réservation</span><h2>Choisissez votre <em class="acc">créneau</em><span class="dot">.</span></h2><p>Sélectionnez la date et l’heure de votre séance en visio avec un consultant.</p></div>
-  <div class="cal" id="cal"><div class="ph">Chargement du calendrier…</div></div>
-  <div class="assure">
-    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Séance en visio avec un consultant</span>
-    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vous choisissez la date et l’heure</span>
-    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmation par e-mail</span>
+<section class="band" id="brief" style="padding-top:0"><div class="wrap">
+  <div class="bf">
+    <div class="bf-side">
+      <span class="eyebrow mono">Étape 1 sur 2</span>
+      <h2>Préparez votre séance, puis <em class="acc">réservez</em><span class="dot">.</span></h2>
+      <p class="lead">Quelques minutes pour que votre consultant arrive préparé. Ensuite, vous choisissez votre créneau, sans rien ressaisir.</p>
+      <ul>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Un brief, pas un formulaire</b>Des ordres de grandeur suffisent.</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Vos infos déjà remplies</b>Votre nom, e-mail et téléphone sont repris dans le calendrier.</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Une séance sur mesure</b>Votre consultant étudie votre situation avant le rendez-vous.</span></li>
+      </ul>
+      <div class="bf-lock"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V7a5 5 0 0 1 10 0v2h1v9H4V9zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>Vos réponses sont confidentielles et servent uniquement à préparer votre séance.</div>
+    </div>
+    <div class="bezel bf-card"><div class="in">
+      <div class="bf-top"><span>Brief confidentiel</span><span><b id="b-n">1</b> / 4</span></div>
+      <div class="prog" aria-hidden="true"><i id="b-bar"></i></div>
+      <div class="steps" id="b-steps"></div>
+      <form id="b-form" novalidate>
+        <div id="b-screen" aria-live="polite"></div>
+        <div class="actions"><button type="button" class="btn btn-o" id="b-prev">← Retour</button><button type="submit" class="btn btn-g" id="b-next">Continuer →</button></div>
+      </form>
+      <p class="bf-foot">Environ 5 minutes · aucun paiement</p>
+    </div></div>
   </div>
 </div></section>
 
@@ -303,7 +365,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
     <span class="eyebrow mono" style="position:relative">Quelques places chaque semaine</span>
     <h2 style="margin-top:22px">L’accès est <em class="acc">limité</em><span class="dot">.</span></h2>
     <p>Quelques places sont ouvertes chaque semaine.</p>
-    <a class="btn btn-g btn-lg has-ar" href="#rdv">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="btn btn-g btn-lg has-ar" href="#brief">Réserver mon créneau<span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div></div>
 </div></section>
 </main>
@@ -312,7 +374,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
   <span>ClientX · Casablanca · Dubai · Paris · London</span>
   <a data-wa href="#">Une question ? WhatsApp</a>
 </div></footer>
-<a class="btn btn-g btn-lg has-ar sticky-cta" id="sticky" href="#rdv" aria-hidden="true" tabindex="-1"><span>Réserver mon créneau<small>en 1 minute</small></span><span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="btn btn-g btn-lg has-ar sticky-cta" id="sticky" href="#brief" aria-hidden="true" tabindex="-1"><span>Réserver mon créneau<small>en 1 minute</small></span><span class="ar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 <script src="env.js"></script>
 <script src="app.js"></script>
 <script>
@@ -320,7 +382,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
   // Sticky button: shows once the hero card is behind the visitor and slides out whenever a real CTA button is on screen.
   // One passive scroll listener, throttled to one run per frame (a few rect reads): reliable even on fast flicks.
   const st = document.getElementById('sticky'), hero = document.querySelector('.book .btn');
-  const btns = [...document.querySelectorAll('.ctas .btn, .book .btn, #rdv, .final .btn')];
+  const btns = [...document.querySelectorAll('.ctas .btn, .book .btn, #brief, .final .btn')];
   let queued = false, on = false;
   const run = () => {
     queued = false;
@@ -335,32 +397,126 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
 </script>
 <script>
 {
-  // Calendar: loaded when the visitor gets close to it (lighter first load). The CRM's own script (form_embed.js) sizes the frame to the calendar.
-  // Ad parameters (utm_*, gclid, fbclid) are passed to the calendar so the CRM keeps the source of the booking.
-  const cal = document.getElementById('cal'), box = document.getElementById('rdv');
-  let loaded = false, done = false;
-  function loadCal() {
-    if (loaded) return; loaded = true;
-    const base = CX.CONFIG.booking, q = new URLSearchParams(), utm = CX.store.get('utm') || {};
-    Object.keys(utm).forEach(k => { if (/^(utm_|gclid$|fbclid$)/.test(k)) q.set(k, utm[k]); });
-    const url = base + (q.toString() ? (base.indexOf('?') >= 0 ? '&' : '?') + q.toString() : '');
-    const f = document.createElement('iframe');
-    f.src = url; f.title = 'Calendrier de réservation ClientX';
-    f.id = base.split('/').pop().split('?')[0] + '_' + Date.now(); f.scrolling = 'no';
-    cal.innerHTML = ''; cal.appendChild(f);
-    const sc = document.createElement('script'); sc.src = new URL(base).origin + '/js/form_embed.js'; document.body.appendChild(sc);
-  }
-  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { loadCal(); io.disconnect(); } }, { rootMargin: '900px 0px' }).observe(box);
-  addEventListener('hashchange', loadCal);
+  const $ = id => document.getElementById(id);
+  const R = (id, label, opts, extra) => Object.assign({ id, label, type: 'radio', opts, req: true }, extra || {});
+  const SCREENS = [
+    { id: 'vous', step: 'Vous', title: 'Faisons connaissance', sub: 'Pour que votre consultant sache à qui il s’adresse, et pour pré-remplir votre réservation.', fields: [
+      { id: 'first_name', label: 'Prénom', type: 'text', req: true, half: true, ac: 'given-name' },
+      { id: 'last_name', label: 'Nom', type: 'text', req: true, half: true, ac: 'family-name' },
+      { id: 'email', label: 'E-mail professionnel', type: 'email', req: true, half: true, ac: 'email', ph: 'vous@entreprise.com' },
+      { id: 'phone', label: 'Téléphone (WhatsApp)', type: 'tel', req: true, half: true, ac: 'tel', ph: '+212 6 00 00 00 00' },
+      { id: 'company', label: 'Entreprise', type: 'text', req: false, ac: 'organization' } ] },
+    { id: 'entreprise', step: 'Entreprise', title: 'Votre entreprise', sub: 'Des ordres de grandeur suffisent.', fields: [
+      R('sector', 'Votre secteur', ['Immobilier', 'Automobile', 'Santé / esthétique', 'Formation', 'Retail / e-commerce', 'Services B2B', 'Autre']),
+      R('revenue', 'Votre chiffre d’affaires annuel', ['< 1 M DH', '1 à 5 M DH', '5 à 20 M DH', '20 à 100 M DH', '> 100 M DH']),
+      R('team', 'Taille de votre équipe commerciale', ['0', '1 à 2', '3 à 10', 'Plus de 10']),
+      R('role', 'Votre fonction', ['Dirigeant / associé', 'Directeur commercial', 'Directeur marketing', 'Autre']),
+      R('basket', 'Valeur moyenne d’un client', ['< 2 000 DH', '2 000 à 10 000 DH', '10 000 à 50 000 DH', '> 50 000 DH']) ] },
+    { id: 'acquisition', step: 'Acquisition', title: 'Votre acquisition aujourd’hui', sub: '« Je ne sais pas » est une réponse utile : c’est souvent là que se cache le plus de potentiel.', fields: [
+      R('adbudget', 'Votre budget publicitaire mensuel', ['0', '< 10 K DH', '10 à 50 K DH', '50 à 200 K DH', '> 200 K DH']),
+      { id: 'channels', label: 'Vos canaux actifs', hint: 'plusieurs choix possibles', type: 'check', req: true, opts: ['Meta (Facebook, Instagram)', 'Google', 'TikTok', 'LinkedIn', 'SEO', 'Salons', 'Bouche-à-oreille', 'Prospection téléphonique'] },
+      R('leads', 'Leads reçus par mois', ['< 50', '50 à 100', '100 à 500', '> 500', 'Je ne sais pas']),
+      R('conversion', 'Votre taux de transformation lead → client', ['< 5 %', '5 à 15 %', '> 15 %', 'Je ne sais pas']),
+      R('speed', 'En combien de temps rappelez-vous un nouveau lead ?', ['< 5 min', '< 1 h', 'Dans la journée', 'Plus', 'Je ne sais pas']),
+      { id: 'tools', label: 'Vos outils', hint: 'plusieurs choix possibles', type: 'check', req: true, opts: ['Aucun CRM', 'Excel / Sheets', 'HubSpot', 'Zoho', 'Salesforce', 'Odoo', 'Autre CRM', 'WhatsApp Business'] },
+      R('cacknown', 'Connaissez-vous votre coût d’acquisition client (CAC) ?', ['Oui', 'À peu près', 'Non']),
+      { id: 'cacvalue', label: 'Votre CAC actuel', hint: 'en DH, si vous le connaissez', type: 'text', req: false, ph: 'ex. 1 500', showIf: v => v.cacknown === 'Oui' || v.cacknown === 'À peu près' } ] },
+    { id: 'objectifs', step: 'Objectifs', title: 'Vos objectifs 2027', sub: 'C’est la base de votre plan.', fields: [
+      R('goal', 'Votre objectif principal en 2027', ['Plus de leads', 'De meilleurs leads', 'Mieux convertir', 'Réduire le CAC', 'Automatiser', 'Lancer un nouveau marché']),
+      { id: 'blocker', label: 'Votre principal blocage aujourd’hui', type: 'area', req: true, max: 300 },
+      { id: 'tried', label: 'Ce que vous avez déjà essayé sans résultat', type: 'area', req: false, max: 300 },
+      { id: 'bestclients', label: 'Qui sont vos meilleurs clients ?', type: 'area', req: true, max: 300 },
+      R('horizon', 'Quand comptez-vous investir ?', ['Ce mois-ci', 'T1 2027', 'S1 2027', 'Pas défini']) ] }
+  ];
 
-  // Conversion: when the calendar reports a finished booking, the visitor goes to the thank-you page (merci-rdv.html), which counts Lead + Schedule.
-  // Best practice: ALSO set that page as the calendar's redirect URL in the CRM, it does not depend on the widget message.
-  addEventListener('message', e => {
-    try {
-      const d = typeof e.data === 'string' ? e.data : JSON.stringify(e.data);
-      if (!done && /booking-complete/i.test(d)) { done = true; location.href = 'merci-rdv.html'; } // the thank-you page counts the conversion
-    } catch (_) {}
+  const saved = CX.store.get('contact') || {};
+  const data = Object.assign({ first_name: saved.first || (saved.name || '').split(' ')[0] || '', last_name: saved.last || (saved.name || '').split(' ').slice(1).join(' '), email: saved.email || '', phone: saved.whatsapp || '', company: saved.company || '' }, CX.store.get('brief') || {});
+  let cur = Math.min(CX.store.get('brief_step') || 0, SCREENS.length - 1), started = false;
+
+  function fieldHTML(f) {
+    if (f.showIf && !f.showIf(data)) return '';
+    const v = data[f.id];
+    const err = '<p class="err">' + (f.type === 'check' ? 'Choisissez au moins une option.' : f.type === 'email' ? 'Indiquez un e-mail valide.' : f.type === 'tel' ? 'Indiquez un numéro valide, avec l’indicatif.' : 'Ce champ est requis.') + '</p>';
+    const lab = '<label class="q" ' + (f.type === 'radio' || f.type === 'check' ? 'id="bl-' + f.id + '"' : 'for="bf-' + f.id + '"') + '>' + f.label + (f.hint ? ' <span class="hint">(' + f.hint + ')</span>' : '') + (f.req ? '' : ' <span class="hint">(facultatif)</span>') + '</label>';
+    let inner = '';
+    if (f.type === 'radio' || f.type === 'check') {
+      const t = f.type === 'radio' ? 'radio' : 'checkbox';
+      inner = '<div class="opts" role="' + (t === 'radio' ? 'radiogroup' : 'group') + '" aria-labelledby="bl-' + f.id + '">' + f.opts.map(o => { const on = t === 'radio' ? v === o : (v || []).includes(o); return '<label class="opt"><input type="' + t + '" name="' + f.id + '" value="' + CX.esc(o) + '"' + (on ? ' checked' : '') + '>' + CX.esc(o) + '</label>'; }).join('') + '</div>';
+    } else if (f.type === 'area') inner = '<textarea id="bf-' + f.id + '" name="' + f.id + '" maxlength="' + f.max + '">' + CX.esc(v || '') + '</textarea><p class="count"><span data-c="' + f.id + '">' + (v || '').length + '</span> / ' + f.max + '</p>';
+    else inner = '<input id="bf-' + f.id + '" name="' + f.id + '" type="' + f.type + '"' + (f.ac ? ' autocomplete="' + f.ac + '"' : '') + (f.type === 'tel' ? ' inputmode="tel"' : '') + (f.ph ? ' placeholder="' + CX.esc(f.ph) + '"' : '') + ' value="' + CX.esc(v || '') + '">';
+    return '<div class="fld" data-f="' + f.id + '">' + lab + inner + err + '</div>';
+  }
+
+  function render() {
+    const s = SCREENS[cur];
+    $('b-bar').style.width = ((cur + 1) / SCREENS.length * 100) + '%';
+    $('b-n').textContent = cur + 1;
+    $('b-steps').innerHTML = SCREENS.map((x, j) => '<span class="' + (j === cur ? 'on' : j < cur ? 'done' : '') + '">' + (j < cur ? '✓ ' : '') + x.step + '</span>').join('');
+    let body = '', half = [];
+    const flush = () => { if (half.length) { body += '<div class="two">' + half.join('') + '</div>'; half = []; } };
+    s.fields.forEach(f => { const h = fieldHTML(f); if (f.half) half.push(h); else { flush(); body += h; } }); flush();
+    $('b-screen').innerHTML = '<div class="screen"><h3>' + s.title + '</h3><p class="small">' + s.sub + '</p>' + body + '</div>';
+    $('b-prev').style.visibility = cur ? 'visible' : 'hidden';
+    $('b-next').textContent = cur === SCREENS.length - 1 ? 'Envoyer et choisir mon créneau →' : 'Continuer →';
+  }
+
+  function read() {
+    const fd = new FormData($('b-form'));
+    SCREENS[cur].fields.forEach(f => {
+      if (f.type === 'check') data[f.id] = fd.getAll(f.id);
+      else if (fd.has(f.id)) data[f.id] = String(fd.get(f.id)).trim();
+    });
+    CX.store.set('brief', data);
+  }
+
+  function check() {
+    let first = null;
+    SCREENS[cur].fields.forEach(f => {
+      const el = document.querySelector('#b-form [data-f="' + f.id + '"]'); if (!el) return;
+      const v = data[f.id];
+      let ok = !f.req || (Array.isArray(v) ? v.length > 0 : !!v);
+      if (ok && v && f.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (ok && v && f.type === 'tel') ok = /^\+?\d{9,15}$/.test(v.replace(/[\s.-]/g, ''));
+      el.classList.toggle('bad', !ok); if (!ok && !first) first = el;
+    });
+    if (first) { const t = first.querySelector('input,textarea'); if (t) t.focus({ preventScroll: true }); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    return !first;
+  }
+
+  function scoreLead(d) {
+    let s = 0; const tags = [];
+    if (['10 à 50 K DH', '50 à 200 K DH', '> 200 K DH'].includes(d.adbudget)) s += 25;
+    if (['5 à 20 M DH', '20 à 100 M DH', '> 100 M DH'].includes(d.revenue)) s += 20;
+    if (['Ce mois-ci', 'T1 2027'].includes(d.horizon)) s += 20;
+    if (['3 à 10', 'Plus de 10'].includes(d.team)) s += 15;
+    const slow = ['Dans la journée', 'Plus', 'Je ne sais pas'].includes(d.speed), noCrm = (d.tools || []).some(t => t === 'Aucun CRM' || t === 'Excel / Sheets'), many = ['100 à 500', '> 500'].includes(d.leads);
+    if (slow || noCrm || many) { s += 10; tags.push('besoin co-pilotes'); }
+    if (d.role === 'Dirigeant / associé') s += 10;
+    if (['50 à 200 K DH', '> 200 K DH'].includes(d.adbudget) || /pub|site|contenu|créa|community|seo/i.test((d.blocker || '') + ' ' + (d.tried || ''))) tags.push('besoin agence');
+    tags.push(s >= 60 ? 'chaud' : s >= 35 ? 'tiède' : 'froid');
+    return { score: s, tags };
+  }
+
+  const top = () => $('brief').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('b-form').addEventListener('focusin', () => { if (!started) { started = true; CX.track('brief_start'); } });
+  $('b-form').addEventListener('change', e => {
+    if (e.target.name === 'cacknown') { read(); render(); }
+    if (e.target.type === 'radio' || e.target.type === 'checkbox') { const f = e.target.closest('.fld'); if (f) f.classList.remove('bad'); }
   });
+  $('b-form').addEventListener('input', e => { if (e.target.type !== 'radio' && e.target.type !== 'checkbox') { const f = e.target.closest('.fld'); if (f) f.classList.remove('bad'); } const n = document.querySelector('[data-c="' + e.target.name + '"]'); if (n) n.textContent = e.target.value.length; });
+  $('b-prev').onclick = () => { read(); if (cur) { cur--; CX.store.set('brief_step', cur); render(); top(); } };
+  $('b-form').addEventListener('submit', e => {
+    e.preventDefault(); read(); if (!check()) return;
+    if (cur < SCREENS.length - 1) { cur++; CX.store.set('brief_step', cur); render(); top(); return; }
+    const q = scoreLead(data);
+    const contact = { name: (data.first_name + ' ' + data.last_name).trim(), first: data.first_name, last: data.last_name, email: data.email, whatsapp: data.phone, company: data.company || '' };
+    CX.store.set('contact', contact);
+    const lead = Object.assign({}, data, { contact, leadScore: q.score, tags: q.tags, submittedAt: new Date().toISOString() });
+    CX.store.set('lead', lead); CX.store.set('brief_step', 0);
+    $('b-next').disabled = true; $('b-prev').disabled = true; $('b-next').textContent = 'Envoi en cours…';
+    CX.send('brief_complete', { cid: CX.ref(), contact_id: CX.ref(), oid: CX.oref(), lead }).then(() => { location.href = 'rdv.html'; });
+  });
+  render();
 }
 </script>
 <script>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f1"><meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Choisissez votre créneau | ClientX</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+.rv{max-width:1180px;margin-inline:auto}
+.rv-h{max-width:760px;margin:0 auto 30px;text-align:center}
+.rv-h h1{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.04em;line-height:1.04;margin:14px 0 12px}
+.rv-h .lead{margin-inline:auto}
+.rv-ok{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--soft);font-size:13.5px;color:var(--ink2)}
+.rv-ok svg{width:16px;height:16px;color:var(--green2)}
+.cal{border:1px solid var(--line2);border-radius:28px;overflow:hidden;position:relative;background:var(--soft);padding:6px;box-shadow:var(--float)}
+.cal iframe{display:block;width:100%;height:760px;border:0;overflow:hidden;border-radius:22px;background:#fff}
+.cal .ph{min-height:420px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:24px}
+@media(max-width:600px){.cal{padding:4px;border-radius:22px}.cal iframe{border-radius:18px}}
+.assure{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:30px;font-size:14px;color:var(--mute)}
+.assure span{display:inline-flex;align-items:center;gap:9px}
+.assure svg{width:16px;height:16px;color:var(--green);flex:none}
+</style>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WGJ3SDLL');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body class="pg">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGJ3SDLL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="ClientX"><img class="ld" src="img/logo.png" alt="ClientX" width="152" height="32"></a>
+</div></header>
+<main class="band"><div class="rv">
+  <div class="rv-h">
+    <span class="rv-ok" id="rv-ok"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Brief bien reçu</span>
+    <h1 id="rv-t">Choisissez votre <em class="acc">créneau</em><span class="dot">.</span></h1>
+    <p class="lead">Dernière étape : sélectionnez la date et l’heure de votre séance en visio avec un consultant.</p>
+  </div>
+  <div class="cal" id="cal"><div class="ph">Chargement du calendrier…</div></div>
+  <div class="assure">
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Séance en visio avec un consultant</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vous choisissez la date et l’heure</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmation par e-mail</span>
+  </div>
+</div></main>
+<script src="env.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  // The brief was filled on the home page: name, e-mail and phone go to the calendar so the visitor types nothing twice.
+  // They are read from this browser's memory, never from the address bar. Ad parameters (utm_*, gclid, fbclid) keep the source of the booking.
+  const c = CX.store.get('contact') || {};
+  const first = c.first || (c.name || '').split(' ')[0] || '', last = c.last || (c.name || '').split(' ').slice(1).join(' ');
+  if (first) { const t = document.getElementById('rv-t'); t.innerHTML = first.replace(/[&<>"']/g, '') + ', choisissez votre <em class="acc">créneau</em><span class="dot">.</span>'; }
+  else document.getElementById('rv-ok').hidden = true;
+  const base = CX.CONFIG.booking, q = new URLSearchParams(), utm = CX.store.get('utm') || {};
+  if (first) q.set('first_name', first); if (last) q.set('last_name', last);
+  if (c.email) q.set('email', c.email); if (c.whatsapp) q.set('phone', c.whatsapp);
+  // The brief answers go too (sector, company, role, goal…): the calendar form fills the matching CRM fields by their key.
+  const L = CX.store.get('lead') || {};
+  const add = (k, v) => { v = Array.isArray(v) ? v.join(', ') : v; if (v) q.set(k, String(v).slice(0, 200)); };
+  add('company_name', c.company || L.company); add('quels_est_votre_secteur', L.sector); add('secteur', L.sector); add('sector', L.sector); add('titre_du_poste', L.role); add('job_title', L.role);
+  add('quel_est_votre_budget_marketing_mensuel_estim_v2_', L.adbudget); add('quel_rsultat_voulezvous_atteindre_en_priorit_', L.goal);
+  Object.keys(utm).forEach(k => { if (utm[k] && typeof utm[k] === 'string' && !q.has(k)) q.set(k, utm[k]); }); // all utm_* and ad click ids
+  const f = document.createElement('iframe');
+  f.src = base + (q.toString() ? (base.indexOf('?') >= 0 ? '&' : '?') + q.toString() : ''); f.title = 'Calendrier de réservation ClientX';
+  f.id = base.split('/').pop().split('?')[0] + '_' + Date.now(); f.scrolling = 'no';
+  const cal = document.getElementById('cal'); cal.innerHTML = ''; cal.appendChild(f);
+  const sc = document.createElement('script'); sc.src = new URL(base).origin + '/js/form_embed.js'; document.body.appendChild(sc);
+  let done = false;
+  // When the calendar reports a finished booking, go to the thank-you page (merci-rdv.html), which counts the conversion.
+  addEventListener('message', e => {
+    try {
+      const d = typeof e.data === 'string' ? e.data : JSON.stringify(e.data);
+      if (!done && /booking-complete/i.test(d)) { done = true; location.href = 'merci-rdv.html'; }
+    } catch (_) {}
+  });
+}
+</script>
+</body>
+</html>
