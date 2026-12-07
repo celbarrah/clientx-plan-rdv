@@ -68,19 +68,16 @@
   add('company_name', c.company || L.company); add('quels_est_votre_secteur', L.sector); add('secteur', L.sector); add('sector', L.sector); add('titre_du_poste', L.role); add('job_title', L.role);
   add('quel_est_votre_budget_marketing_mensuel_estim_v2_', L.adbudget); add('quel_rsultat_voulezvous_atteindre_en_priorit_', L.goal);
   Object.keys(utm).forEach(k => { if (utm[k] && typeof utm[k] === 'string' && !q.has(k)) q.set(k, utm[k]); }); // all utm_* and ad click ids
+  // Also put them in this page's own address: the CRM embed script (form_embed.js) copies the page's query string into the calendar,
+  // so name, e-mail and phone are filled whichever way the calendar reads them.
+  try { const pq = new URLSearchParams(location.search); q.forEach((v, k) => { if (!pq.has(k)) pq.set(k, v); }); history.replaceState(null, '', location.pathname + '?' + pq.toString()); } catch (_) {}
   const f = document.createElement('iframe');
   f.src = base + (q.toString() ? (base.indexOf('?') >= 0 ? '&' : '?') + q.toString() : ''); f.title = 'Calendrier de réservation ClientX';
   f.id = base.split('/').pop().split('?')[0] + '_' + Date.now(); f.scrolling = 'no';
   const cal = document.getElementById('cal'); cal.innerHTML = ''; cal.appendChild(f);
   const sc = document.createElement('script'); sc.src = new URL(base).origin + '/js/form_embed.js'; document.body.appendChild(sc);
-  let done = false;
-  // When the calendar reports a finished booking, go to the thank-you page (merci-rdv.html), which counts the conversion.
-  addEventListener('message', e => {
-    try {
-      const d = typeof e.data === 'string' ? e.data : JSON.stringify(e.data);
-      if (!done && /booking-complete/i.test(d)) { done = true; location.href = 'merci-rdv.html'; }
-    } catch (_) {}
-  });
+  // No postMessage listener here any more: the calendar's own redirect (set in the CRM calendar) sends the visitor to merci-rdv.html,
+  // which counts the booking once. A second JS redirect made Meta count Schedule 2 to 4 times per booking.
 }
 </script>
 </body>

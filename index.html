@@ -514,7 +514,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
     const lead = Object.assign({}, data, { contact, leadScore: q.score, tags: q.tags, submittedAt: new Date().toISOString() });
     CX.store.set('lead', lead); CX.store.set('brief_step', 0);
     $('b-next').disabled = true; $('b-prev').disabled = true; $('b-next').textContent = 'Envoi en cours…';
-    CX.send('brief_complete', { cid: CX.ref(), contact_id: CX.ref(), oid: CX.oref(), lead }).then(() => { location.href = 'rdv.html'; });
+    CX.send('brief_complete', { cid: CX.ref(), contact_id: CX.ref(), oid: CX.oref(), lead }).then(() => { const q = new URLSearchParams(); [['first_name', data.first_name], ['last_name', data.last_name], ['email', data.email], ['phone', data.phone]].forEach(([k, v]) => { if (v) q.set(k, v); }); location.href = 'rdv.html' + (q.toString() ? '?' + q.toString() : ''); });
   });
   render();
 }

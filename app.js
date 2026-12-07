@@ -113,7 +113,7 @@ window.CX = (function () {
        purchase  = retour de paiement                       → Meta Purchase ; GA4 purchase
        booking   = créneau réservé                          → Meta Schedule ; GA4 schedule
      Dans GTM, déclencheurs « Événement personnalisé » portant ces noms ; les valeurs sont dans le dataLayer (value, currency, items…). */
-  const GA_EVENTS = { checkout: ['generate_lead', 'begin_checkout'], purchase: ['purchase'], booking: ['schedule'], brief_complete: ['generate_lead'] };
+  const GA_EVENTS = { checkout: ['generate_lead', 'begin_checkout'], purchase: ['purchase'], booking: ['schedule'], brief_complete: ['brief_complete'] };
   function track(event, o) {
     const order = o && typeof o === 'object' ? o : null;
     const value = order ? order.ttc : (typeof o === 'number' ? o : undefined);
