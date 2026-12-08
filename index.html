@@ -407,15 +407,24 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
       { id: 'phone', label: 'Téléphone (WhatsApp)', type: 'tel', req: true, half: true, ac: 'tel', ph: '+212 6 00 00 00 00' },
       { id: 'company', label: 'Entreprise', type: 'text', req: true, ac: 'organization' } ] },
     { id: 'entreprise', step: 'Entreprise', title: 'Votre entreprise', sub: 'Des ordres de grandeur suffisent.', fields: [
-      R('sector', 'Votre secteur', ['Immobilier', 'Automobile', 'Santé / esthétique', 'Formation', 'Retail / e-commerce', 'Services B2B', 'Autre']),
+      { id: 'city', label: 'Ville', type: 'text', req: true, ac: 'address-level2' },
+      { id: 'website', label: 'Site web ou page Instagram', type: 'text', req: false, ph: 'ex. www.votresite.ma ou @votrecompte' },
+      R('sector', 'Votre secteur', ['Immobilier', 'Automobile', 'Santé / esthétique', 'Formation', 'Retail / e-commerce', 'Services B2B', 'Assurance', 'Restauration', 'Industrie', 'BTP', 'Autre']),
       R('revenue', 'Votre chiffre d’affaires annuel', ['< 1 M DH', '1 à 5 M DH', '5 à 20 M DH', '20 à 100 M DH', '> 100 M DH']),
       R('team', 'Taille de votre équipe commerciale', ['0', '1 à 2', '3 à 10', 'Plus de 10']),
       R('role', 'Votre fonction', ['Dirigeant / associé', 'Directeur commercial', 'Directeur marketing', 'Autre']),
-      R('basket', 'Valeur moyenne d’un client', ['< 2 000 DH', '2 000 à 10 000 DH', '10 000 à 50 000 DH', '> 50 000 DH']) ] },
+      R('basket', 'Valeur moyenne d’un client', ['< 2 000 DH', '2 000 à 10 000 DH', '10 000 à 50 000 DH', '50 000 à 200 000 DH', '200 000 à 1 M DH', '> 1 M DH']),
+      R('margin', 'Marge moyenne par client', ['< 20 %', '20 à 40 %', '> 40 %', 'Je ne sais pas']),
+      R('frequency', 'Fréquence d’achat', ['Achat unique', '2 à 3 fois par an', 'Abonnement ou récurrent']),
+      { id: 'competitor1', label: 'Vos 3 concurrents les plus proches', hint: 'le 1er est obligatoire', type: 'text', req: true, ph: 'Concurrent 1' },
+      { id: 'competitor2', label: 'Concurrent 2', type: 'text', req: false, ph: 'Concurrent 2', nolabel: true },
+      { id: 'competitor3', label: 'Concurrent 3', type: 'text', req: false, ph: 'Concurrent 3', nolabel: true } ] },
     { id: 'acquisition', step: 'Acquisition', title: 'Votre acquisition aujourd’hui', sub: '« Je ne sais pas » est une réponse utile : c’est souvent là que se cache le plus de potentiel.', fields: [
       R('adbudget', 'Votre budget publicitaire mensuel', ['0', '< 10 K DH', '10 à 50 K DH', '50 à 200 K DH', '> 200 K DH']),
-      { id: 'channels', label: 'Vos canaux actifs', hint: 'plusieurs choix possibles', type: 'check', req: true, opts: ['Meta (Facebook, Instagram)', 'Google', 'TikTok', 'LinkedIn', 'SEO', 'Salons', 'Bouche-à-oreille', 'Prospection téléphonique'] },
+      { id: 'channels', label: 'Vos canaux actifs', hint: 'plusieurs choix possibles', type: 'check', req: true, opts: ['Meta (Facebook, Instagram)', 'Google', 'TikTok', 'LinkedIn', 'SEO', 'Salons', 'Bouche-à-oreille', 'Prospection téléphonique', 'YouTube', 'E-mailing', 'Partenaires et apporteurs d’affaires', 'Annuaires'] },
       R('leads', 'Leads reçus par mois', ['< 50', '50 à 100', '100 à 500', '> 500', 'Je ne sais pas']),
+      R('rdvs', 'RDV obtenus par mois', ['< 10', '10 à 30', '30 à 100', '> 100', 'Je ne sais pas']),
+      R('showrate', 'Taux de présence aux RDV', ['< 50 %', '50 à 80 %', '> 80 %', 'Je ne sais pas']),
       R('conversion', 'Votre taux de transformation lead → client', ['< 5 %', '5 à 15 %', '> 15 %', 'Je ne sais pas']),
       R('speed', 'En combien de temps rappelez-vous un nouveau lead ?', ['< 5 min', '< 1 h', 'Dans la journée', 'Plus', 'Je ne sais pas']),
       { id: 'tools', label: 'Vos outils', hint: 'plusieurs choix possibles', type: 'check', req: true, opts: ['Aucun CRM', 'Excel / Sheets', 'HubSpot', 'Zoho', 'Salesforce', 'Odoo', 'Autre CRM', 'WhatsApp Business'] },
@@ -423,9 +432,11 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
       { id: 'cacvalue', label: 'Votre CAC actuel', hint: 'en DH, si vous le connaissez', type: 'text', req: false, ph: 'ex. 1 500', showIf: v => v.cacknown === 'Oui' || v.cacknown === 'À peu près' } ] },
     { id: 'objectifs', step: 'Objectifs', title: 'Vos objectifs 2027', sub: 'C’est la base de votre plan.', fields: [
       R('goal', 'Votre objectif principal en 2027', ['Plus de leads', 'De meilleurs leads', 'Mieux convertir', 'Réduire le CAC', 'Automatiser', 'Lancer un nouveau marché']),
+      R('revenue2027', 'Chiffre d’affaires cible en 2027', ['< 1 M DH', '1 à 5 M DH', '5 à 20 M DH', '20 à 100 M DH', '> 100 M DH']),
       { id: 'blocker', label: 'Votre principal blocage aujourd’hui', type: 'area', req: true, max: 300 },
       { id: 'tried', label: 'Ce que vous avez déjà essayé sans résultat', type: 'area', req: false, max: 300 },
       { id: 'bestclients', label: 'Qui sont vos meilleurs clients ?', type: 'area', req: true, max: 300 },
+      R('budget2027', 'Budget global 2027', ['< 100 K DH', '100 à 500 K DH', '500 K à 1 M DH', '> 1 M DH']),
       R('horizon', 'Quand comptez-vous investir ?', ['Ce mois-ci', 'T1 2027', 'S1 2027', 'Pas défini']) ] }
   ];
 
@@ -437,7 +448,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
     if (f.showIf && !f.showIf(data)) return '';
     const v = data[f.id];
     const err = '<p class="err">' + (f.type === 'check' ? 'Choisissez au moins une option.' : f.type === 'email' ? 'Indiquez un e-mail valide.' : f.type === 'tel' ? 'Indiquez un numéro valide, avec l’indicatif.' : 'Ce champ est requis.') + '</p>';
-    const lab = '<label class="q" ' + (f.type === 'radio' || f.type === 'check' ? 'id="bl-' + f.id + '"' : 'for="bf-' + f.id + '"') + '>' + f.label + (f.hint ? ' <span class="hint">(' + f.hint + ')</span>' : '') + (f.req ? '' : ' <span class="hint">(facultatif)</span>') + '</label>';
+    const lab = f.nolabel ? '' : '<label class="q" ' + (f.type === 'radio' || f.type === 'check' ? 'id="bl-' + f.id + '"' : 'for="bf-' + f.id + '"') + '>' + f.label + (f.hint ? ' <span class="hint">(' + f.hint + ')</span>' : '') + (f.req ? '' : ' <span class="hint">(facultatif)</span>') + '</label>';
     let inner = '';
     if (f.type === 'radio' || f.type === 'check') {
       const t = f.type === 'radio' ? 'radio' : 'checkbox';
@@ -483,6 +494,13 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
     return !first;
   }
 
+  // Fill score: questions answered / total. 'Je ne sais pas' counts as answered; optional fields are left out.
+  function fillScore() {
+    const f = SCREENS.flatMap(x => x.fields).filter(x => x.req && (!x.showIf || x.showIf(data)));
+    const done = f.filter(x => Array.isArray(data[x.id]) ? data[x.id].length : data[x.id]).length;
+    return f.length ? Math.round(done / f.length * 100) : 0;
+  }
+
   function scoreLead(d) {
     let s = 0; const tags = [];
     if (['10 à 50 K DH', '50 à 200 K DH', '> 200 K DH'].includes(d.adbudget)) s += 25;
@@ -511,7 +529,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
     const q = scoreLead(data);
     const contact = { name: (data.first_name + ' ' + data.last_name).trim(), first: data.first_name, last: data.last_name, email: data.email, whatsapp: data.phone, company: data.company || '' };
     CX.store.set('contact', contact);
-    const lead = Object.assign({}, data, { contact, leadScore: q.score, tags: q.tags, submittedAt: new Date().toISOString() });
+    const lead = Object.assign({}, data, { contact, leadScore: q.score, tags: q.tags, step_reached: SCREENS.length, fill_score: fillScore(), last_click: new Date().toISOString(), submittedAt: new Date().toISOString() });
     CX.store.set('lead', lead); CX.store.set('brief_step', 0);
     $('b-next').disabled = true; $('b-prev').disabled = true; $('b-next').textContent = 'Envoi en cours…';
     CX.send('brief_complete', { cid: CX.ref(), contact_id: CX.ref(), oid: CX.oref(), lead }).then(() => { const q = new URLSearchParams(); [['first_name', data.first_name], ['last_name', data.last_name], ['email', data.email], ['phone', data.phone]].forEach(([k, v]) => { if (v) q.set(k, v); }); location.href = 'rdv.html' + (q.toString() ? '?' + q.toString() : ''); });
