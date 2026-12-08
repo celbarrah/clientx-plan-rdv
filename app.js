@@ -7,6 +7,7 @@ window.CX = (function () {
     whatsapp: String(ENV.WHATSAPP || '').replace(/\D/g, ''),
     notify: ENV.NOTIFY_URL === undefined ? 'api/notify' : String(ENV.NOTIFY_URL || ''),
     webhook: String(ENV.WEBHOOK_URL || '').trim(),
+    sheet: 'https://script.google.com/macros/s/AKfycbzQAvMLQjKB6uM7WacBR6YXCtiVoYM-iBFH8zaEYaBCeC1g2W99fcBIyWSoVcHclpht/exec?key=CHANGE-ME', // Google Sheet "Brief Leads" (Apps Script)
     metaPixel: ENV.META_PIXEL_ID || '',
     gtm: ENV.GTM_ID || '',
     googleTag: ENV.GOOGLE_TAG_ID || '',
@@ -134,6 +135,8 @@ window.CX = (function () {
     const jobs = [];
     if (CONFIG.webhook) jobs.push(post(CONFIG.webhook)); else { try { console.warn('[ClientX] webhook vide : "' + event + '" non envoyé au CRM'); } catch (e) {} }
     if (event === 'brief_complete' && CONFIG.notify) jobs.push(post(CONFIG.notify));
+    /* Copie du brief dans le Google Sheet (Apps Script). text/plain + no-cors : pas de pré-requête ; la page n'attend pas la réponse. */
+    if (event === 'brief_complete' && CONFIG.sheet) { try { fetch(CONFIG.sheet, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {}); } catch (e) {} }
     if (!jobs.length) return Promise.resolve({ skipped: true });
     return Promise.race([Promise.all(jobs), new Promise(r => setTimeout(() => r({ timeout: true }), 1800))]);
   }
