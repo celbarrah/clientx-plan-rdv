@@ -405,7 +405,7 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
       { id: 'last_name', label: 'Nom', type: 'text', req: true, half: true, ac: 'family-name' },
       { id: 'email', label: 'E-mail professionnel', type: 'email', req: true, half: true, ac: 'email', ph: 'vous@entreprise.com' },
       { id: 'phone', label: 'Téléphone (WhatsApp)', type: 'tel', req: true, half: true, ac: 'tel', ph: '+212 6 00 00 00 00' },
-      { id: 'company', label: 'Entreprise', type: 'text', req: false, ac: 'organization' } ] },
+      { id: 'company', label: 'Entreprise', type: 'text', req: true, ac: 'organization' } ] },
     { id: 'entreprise', step: 'Entreprise', title: 'Votre entreprise', sub: 'Des ordres de grandeur suffisent.', fields: [
       R('sector', 'Votre secteur', ['Immobilier', 'Automobile', 'Santé / esthétique', 'Formation', 'Retail / e-commerce', 'Services B2B', 'Autre']),
       R('revenue', 'Votre chiffre d’affaires annuel', ['< 1 M DH', '1 à 5 M DH', '5 à 20 M DH', '20 à 100 M DH', '> 100 M DH']),
