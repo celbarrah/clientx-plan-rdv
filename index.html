@@ -408,7 +408,8 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
       { id: 'company', label: 'Entreprise', type: 'text', req: true, ac: 'organization' } ] },
     { id: 'entreprise', step: 'Entreprise', title: 'Votre entreprise', sub: 'Des ordres de grandeur suffisent.', fields: [
       { id: 'city', label: 'Ville', type: 'text', req: true, ac: 'address-level2' },
-      { id: 'website', label: 'Site web ou page Instagram', type: 'text', req: false, ph: 'ex. www.votresite.ma ou @votrecompte' },
+      { id: 'website', label: 'Site web', type: 'text', req: false, ph: 'ex. www.votresite.ma' },
+      { id: 'social', label: 'Lien Facebook ou Instagram', type: 'text', req: false, ph: 'ex. instagram.com/votrecompte ou facebook.com/votrepage' },
       R('sector', 'Votre secteur', ['Immobilier', 'Automobile', 'Santé / esthétique', 'Formation', 'Retail / e-commerce', 'Services B2B', 'Assurance', 'Restauration', 'Industrie', 'BTP', 'Autre']),
       R('revenue', 'Votre chiffre d’affaires annuel', ['< 1 M DH', '1 à 5 M DH', '5 à 20 M DH', '20 à 100 M DH', '> 100 M DH']),
       R('team', 'Taille de votre équipe commerciale', ['0', '1 à 2', '3 à 10', 'Plus de 10']),
