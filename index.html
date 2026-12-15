@@ -445,6 +445,27 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
   const data = Object.assign({ first_name: saved.first || (saved.name || '').split(' ')[0] || '', last_name: saved.last || (saved.name || '').split(' ').slice(1).join(' '), email: saved.email || '', phone: saved.whatsapp || '', company: saved.company || '' }, CX.store.get('brief') || {});
   let cur = Math.min(CX.store.get('brief_step') || 0, SCREENS.length - 1), started = false;
 
+  // Resume link (reminder sent by the CRM): ?step=N&cid=...&first_name=...&sector=... -> prefill the answers and open the step after N.
+  // step = number of steps already submitted (1 to 3). Works from any browser: the CRM contact is the source of truth.
+  (function resume() {
+    try {
+      const q = new URLSearchParams(location.search), n = parseInt(q.get('step'), 10);
+      if (!(n >= 1)) return;
+      const norm = v => String(v || '').replace(/[\[\]"]/g, '').trim();
+      SCREENS.slice(0, 3).forEach(sc => sc.fields.forEach(f => {
+        let v = q.get(f.id); if (v === null || !norm(v)) return;
+        if (f.id === 'phone') v = (/^\s/.test(v) ? '+' : '') + norm(v);
+        if (f.type === 'radio') { const t = norm(v).toLowerCase(); const ex = f.opts.find(o => o.toLowerCase() === t) || f.opts.slice().sort((a, b) => b.length - a.length).find(o => t.indexOf(o.toLowerCase()) >= 0); if (ex) data[f.id] = ex; }
+        else if (f.type === 'check') { let t = v.toLowerCase(); const got = []; f.opts.slice().sort((a, b) => b.length - a.length).forEach(o => { if (t.indexOf(o.toLowerCase()) >= 0) { got.push(o); t = t.split(o.toLowerCase()).join(' '); } }); data[f.id] = f.opts.filter(o => got.includes(o)); }
+        else data[f.id] = norm(v);
+      }));
+      CX.ref(); // keeps ?cid= (the CRM contact id) for the final webhook before the address is cleaned
+      cur = Math.max(0, Math.min(n, SCREENS.length - 1));
+      CX.store.set('brief', data); CX.store.set('brief_step', cur);
+      history.replaceState(null, '', location.pathname + '#brief'); // no personal data left in the address bar
+    } catch (e) {}
+  })();
+
   function fieldHTML(f) {
     if (f.showIf && !f.showIf(data)) return '';
     const v = data[f.id];
@@ -526,14 +547,24 @@ details p{padding:0 40px 22px 0;color:var(--mute);max-width:62ch}
   $('b-prev').onclick = () => { read(); if (cur) { cur--; CX.store.set('brief_step', cur); render(); top(); } };
   $('b-form').addEventListener('submit', e => {
     e.preventDefault(); read(); if (!check()) return;
-    if (cur < SCREENS.length - 1) { cur++; CX.store.set('brief_step', cur); render(); top(); return; }
+    if (cur < SCREENS.length - 1) {
+      // Steps 1 to 3: GTM event + save the answers so far in the CRM contact (never blocks the visitor)
+      const stepNo = cur + 1; CX.track('brief_step_' + stepNo);
+      // wait (max 6 s) for the CRM to confirm: contact created/updated, contact ID received, added to the workflow
+      const nb = $('b-next'), pb = $('b-prev'), label = nb.textContent; nb.disabled = true; pb.disabled = true; nb.textContent = 'Enregistrement…';
+      const dry = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]dry=1/.test(location.search);
+      const call = fetch('api/step', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: stepNo, lead: data, utm: (CX.store.get('utm') || {}), dry }) })
+        .then(r => r.json()).then(j => { if (j && j.contact_id) CX.store.set('contact_id', j.contact_id); try { console.info('[ClientX] step ' + stepNo, j); } catch (e) {} }).catch(() => {});
+      Promise.race([call, new Promise(r => setTimeout(r, 6000))]).then(() => { nb.disabled = false; pb.disabled = false; cur++; CX.store.set('brief_step', cur); render(); top(); });
+      return;
+    }
     const q = scoreLead(data);
     const contact = { name: (data.first_name + ' ' + data.last_name).trim(), first: data.first_name, last: data.last_name, email: data.email, whatsapp: data.phone, company: data.company || '' };
     CX.store.set('contact', contact);
     const lead = Object.assign({}, data, { contact, leadScore: q.score, tags: q.tags, step_reached: SCREENS.length, fill_score: fillScore(), last_click: new Date().toISOString(), submittedAt: new Date().toISOString() });
     CX.store.set('lead', lead); CX.store.set('brief_step', 0);
     $('b-next').disabled = true; $('b-prev').disabled = true; $('b-next').textContent = 'Envoi en cours…';
-    CX.send('brief_complete', { cid: CX.ref(), contact_id: CX.ref(), oid: CX.oref(), lead }).then(() => { const q = new URLSearchParams(); [['first_name', data.first_name], ['last_name', data.last_name], ['email', data.email], ['phone', data.phone]].forEach(([k, v]) => { if (v) q.set(k, v); }); location.href = 'rdv.html' + (q.toString() ? '?' + q.toString() : ''); });
+    CX.send('brief_complete', { cid: CX.ref() || CX.store.get('contact_id') || '', contact_id: CX.ref() || CX.store.get('contact_id') || '', oid: CX.oref(), lead }).then(() => { const q = new URLSearchParams(); [['first_name', data.first_name], ['last_name', data.last_name], ['email', data.email], ['phone', data.phone]].forEach(([k, v]) => { if (v) q.set(k, v); }); location.href = 'rdv.html' + (q.toString() ? '?' + q.toString() : ''); });
   });
   render();
 }
